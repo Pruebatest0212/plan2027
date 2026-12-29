@@ -447,6 +447,43 @@
       max-width: 400px; width: 100%; margin: 0 auto;
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18); background: #fff;
     }
+    .campaign-flyer {
+      width:400px; height:570px; overflow:hidden; background:#fff;
+      position:relative; color:#334155; text-align:left;
+      font-family:'Plus Jakarta Sans',Arial,sans-serif;
+    }
+    .campaign-main { position:absolute; left:0; top:0; bottom:78px; width:58%; padding:34px 24px 18px; background:#fff; }
+    .campaign-main .campaign-eyebrow { color:#A3C866; font-size:15px; line-height:1; font-weight:800; letter-spacing:.04em; }
+    .campaign-main h2 { margin:4px 0 8px; color:#1B365D; font-size:29px; line-height:.92; letter-spacing:-.04em; max-width:210px; }
+    .campaign-main .campaign-sub { color:#A3C866; font-size:8.5px; line-height:1.45; font-weight:700; max-width:205px; border-bottom:2px solid #A3C866; padding-bottom:11px; }
+    .campaign-stop { display:flex; align-items:center; gap:9px; margin-top:14px; }
+    .campaign-date { width:43px; height:43px; border:3px solid #5773A8; border-radius:7px; background:#fff; color:#1B365D; text-align:center; line-height:.92; display:flex; flex-direction:column; justify-content:center; box-shadow:0 3px 8px rgba(27,54,93,.08); }
+    .campaign-date span { font-size:8px; color:#64748B; font-weight:800; }
+    .campaign-date strong { font-size:22px; }
+    .campaign-stop-name { font-size:10px; line-height:1.25; color:#5773A8; font-weight:800; max-width:124px; }
+    .campaign-services { position:absolute; left:24px; bottom:18px; width:195px; border:1.5px solid #A3C866; border-radius:12px; padding:10px 12px 8px; background:#fff; }
+    .campaign-services h4 { margin:0 0 5px; color:#A3C866; font-size:10.5px; }
+    .campaign-services div { color:#64748B; font-size:8.5px; line-height:1.5; }
+    .campaign-side { position:absolute; right:0; top:0; bottom:78px; width:42%; background:#A3C866; overflow:hidden; }
+    .campaign-side.is-sierra { background:#1B365D; }
+    .campaign-region { height:112px; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#fff; text-align:center; position:relative; z-index:2; }
+    .campaign-region .pin { font-size:21px; line-height:1; }
+    .campaign-region strong { font-size:20px; line-height:1; margin-top:5px; text-transform:uppercase; }
+    .campaign-region span { font-size:7.8px; margin-top:5px; max-width:125px; }
+    .campaign-photo { position:absolute; left:-1px; bottom:112px; width:168px; height:168px; border-radius:999px; border:9px solid #A3C866; background-size:cover; background-position:center; box-shadow:0 8px 16px rgba(15,23,42,.18); z-index:3; }
+    .campaign-photo.is-sierra { border-color:#1B365D; }
+    .campaign-hour { position:absolute; right:0; bottom:7px; width:100%; text-align:center; color:#1B365D; z-index:4; }
+    .campaign-hour span { font-size:10px; font-weight:800; }
+    .campaign-hour b { display:block; width:145px; margin:5px auto 0; border-radius:999px; background:#E83E94; color:#fff; padding:7px 4px; font-size:10px; }
+    .campaign-footer { position:absolute; left:0; right:0; bottom:0; height:78px; background:#fff; border-top:1px solid #CBD5E1; display:flex; align-items:center; justify-content:space-around; gap:6px; padding:7px 12px; }
+    .campaign-footer .brand-box { width:170px; height:52px; background:#536A86; color:#fff; display:flex; align-items:center; justify-content:center; font-size:8.5px; line-height:1.15; text-align:center; font-weight:800; }
+    .campaign-footer .sis-mark { width:120px; height:52px; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#5D67A9; border-left:1px solid #E2E8F0; border-right:1px solid #E2E8F0; }
+    .campaign-footer .sis-mark strong { font-size:34px; line-height:.75; letter-spacing:-.08em; }
+    .campaign-footer .sis-mark small { font-size:6.5px; color:#64748B; margin-top:5px; }
+    .campaign-footer .campaign-logo { width:80px; height:52px; border-radius:8px; background:#E6F5F1; color:#0F766E; display:flex; align-items:center; justify-content:center; font-size:7.5px; text-align:center; font-weight:800; }
+    [contenteditable="true"] { outline:none; cursor:text; border-radius:5px; transition:.12s; }
+    [contenteditable="true"]:hover { box-shadow:0 0 0 2px rgba(34,211,238,.45); }
+    [contenteditable="true"]:focus { box-shadow:0 0 0 3px rgba(34,211,238,.72); background:rgba(255,255,255,.18); }
     .flyer-top {
       min-height: 190px; color:#fff; padding:22px 18px 18px; text-align:center;
       background-size:cover; background-position:center;
@@ -836,12 +873,19 @@
               <h3>Editor de Flyer Editable</h3>
               <span class="badge b-navy">Referencia: 900 × 1280 px</span>
             </div>
+            <div style="display:flex;align-items:end;gap:8px;margin-bottom:10px;">
+              <div style="flex:1;">
+                <label class="lbl" for="flyer-route-select">Ruta a usar en el flyer</label>
+                <select id="flyer-route-select" class="sel"></select>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm" id="btn-load-flyer-route">Cargar ruta</button>
+            </div>
             <div class="tpl-grid">
               <button type="button" class="tpl-card active" data-tpl="selva">Amazónico</button>
               <button type="button" class="tpl-card" data-tpl="sierra">Altoandino</button>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-              <div style="grid-column:span 2;"><label class="lbl">Título principal</label><input id="fl-title" class="inp" value="¡CAMPAÑA DE ATENCIÓN SIS EN TU COMUNIDAD!" /></div>
+              <div style="grid-column:span 2;"><label class="lbl">Título principal</label><input id="fl-title" class="inp" value="RUTAS DE LA SALUD SIS, ESTAMOS PARA TI" /></div>
               <div><label class="lbl">Horario (De qué hora a qué hora)</label><input id="fl-hora" class="inp" value="08:00 a.m. - 04:00 p.m." /></div>
               <div><label class="lbl">Local / Punto de atención</label><input id="fl-lugar" class="inp" value="Local Comunal / Puesto de Salud" /></div>
               <div style="grid-column:span 2;"><label class="lbl">Mensaje / Requisitos</label><input id="fl-nota" class="inp" value="Atención gratuita: afiliaciones, consultas, cambio de EESS y orientación. Trae tu DNI." /></div>
@@ -1360,12 +1404,14 @@ const STATE = {
   planDep:'LORETO', planStyle:'ESRI_SAT',
   geoDep:'ALL', geoRuta:'', geoStyle:'ESRI_SAT',
   flyerTpl:'selva', flyerBgUrl:null, flyerBgImg:null, flyerFontSize:38, flyerDim:0.55, flyerAccent:null,
-  flyerZoom:1,
+  flyerZoom:1, flyerRouteCode:'', flyerOverrides:{title:null,hora:null,region:null,province:null,services:null,sub:null,eyebrow:null,stopNames:{}},
   rutitaHistory:[],
   draft:[{ubigeo:'1602010062',fecha:'2026-12-30'},{ubigeo:'1602010085',fecha:'2026-12-31'},{ubigeo:'1602010110',fecha:'2027-01-01'}],
   trips:[
     { code:'AA-178', dep:'ANCASH', dist:'SHILLA', start:'2026-11-10', end:'2026-11-14', comA:'DANILO DOMINGUEZ ESPINOZA', comB:'RICHARD CACHA ROJAS', status:'VALIDADA', atenciones:2116, benef:979, stops:AA178_ROWS.map(r=>({ubigeo:r[2],fecha:r[0]})), rows:AA178_ROWS },
-    { code:'AZ-118-LORETO', dep:'LORETO', dist:'YURIMAGUAS', start:'2026-04-10', end:'2026-04-16', comA:'JORGE RAMIREZ VELA', comB:'ANA TORRES MENDOZA', status:'VALIDADA', atenciones:54, benef:42, stops:[{ubigeo:'1602010062',fecha:'2026-04-10'},{ubigeo:'1602010085',fecha:'2026-04-12'},{ubigeo:'1602010110',fecha:'2026-04-15'}], rows:[] }
+    { code:'AZ-118-LORETO', dep:'LORETO', dist:'YURIMAGUAS', start:'2026-04-10', end:'2026-04-16', comA:'JORGE RAMIREZ VELA', comB:'ANA TORRES MENDOZA', status:'VALIDADA', atenciones:54, benef:42, stops:[{ubigeo:'1602010062',fecha:'2026-04-10'},{ubigeo:'1602010085',fecha:'2026-04-12'},{ubigeo:'1602010110',fecha:'2026-04-15'}], rows:[] },
+    { code:'AZ-45', dep:'LORETO', dist:'YURIMAGUAS', start:'2026-12-30', end:'2027-01-01', comA:'CARLOS MENDOZA R.', comB:'COMISIONADO ASIGNADO', status:'EN PROGRAMACIÓN', atenciones:0, benef:445, stops:[{ubigeo:'1602010062',fecha:'2026-12-30'},{ubigeo:'1602010085',fecha:'2026-12-31'}], rows:[] },
+    { code:'AA-001', dep:'ANCASH', dist:'SHILLA', start:'2027-01-24', end:'2027-01-25', comA:'COMISIONADO ASIGNADO', comB:'COMISIONADO ASIGNADO', status:'EN PROGRAMACIÓN', atenciones:0, benef:688, stops:[{ubigeo:'0206090001',fecha:'2027-01-24'},{ubigeo:'0206090006',fecha:'2027-01-25'}], rows:[] }
   ],
   valRows:[], valErrCount:0,
   audit:[{ t:'09:00', r:'Sistema', m:'Base', a:'Catálogo nacional cargado: 24 departamentos, 91,323 CC.PP.' }],
@@ -1503,7 +1549,7 @@ function switchTab(tab) {
     $('ctx-next-btn').onclick = () => switchTab(info.next);
   }
   if (tab === 'plan') { renderPlan(); setTimeout(() => STATE.pMap && STATE.pMap.invalidateSize(), 160); }
-  if (tab === 'flyer') { renderFlyer(); buildPerifoneo(); }
+  if (tab === 'flyer') { populateFlyerRoutes(); renderFlyer(); buildPerifoneo(); }
   if (tab === 'val') populateValRoutes();
   if (tab === 'viajes') renderViajes();
   if (tab === 'geo') { renderGeoSIS(); setTimeout(() => STATE.gMap && STATE.gMap.invalidateSize(), 160); }
@@ -1512,6 +1558,31 @@ function switchTab(tab) {
   updateSidebarStatus();
 }
 
+function populateFlyerRoutes() {
+  const select=$('flyer-route-select');
+  if (!select) return;
+  select.innerHTML=`<option value="">Ruta actual en edición</option>`+STATE.trips.map(t=>`<option value="${t.code}">${t.code} — ${t.dep} / ${t.dist}</option>`).join('');
+  if (STATE.flyerRouteCode) select.value=STATE.flyerRouteCode;
+}
+function loadFlyerRoute(code) {
+  const trip=STATE.trips.find(t=>t.code===code);
+  if (!trip) {
+    STATE.flyerRouteCode='';
+    toast('Selecciona una ruta disponible.','warn');
+    return;
+  }
+  STATE.flyerRouteCode=trip.code;
+  STATE.draft=trip.stops.map(s=>({ubigeo:s.ubigeo,fecha:s.fecha}));
+  STATE.planDep=trip.dep;
+  STATE.flyerTpl=['ANCASH','CUSCO','PUNO','APURIMAC','HUANCAVELICA','HUANUCO','JUNIN','AYACUCHO','CAJAMARCA','LA LIBERTAD','TACNA','AREQUIPA','MOQUEGUA','PASCO'].includes(trip.dep)?'sierra':'selva';
+  $('rt-code').value=trip.code;
+  STATE.flyerOverrides={title:null,hora:null,region:null,province:null,services:null,sub:null,eyebrow:null,stopNames:{}};
+  renderPlan(true);
+  document.querySelectorAll('.tpl-card').forEach(card=>card.classList.toggle('active',card.dataset.tpl===STATE.flyerTpl));
+  renderFlyer();
+  buildPerifoneo();
+  toast(`Ruta ${trip.code} cargada en el flyer.`,'ok');
+}
 function initSelects() {
   const planDeps = ['LORETO','ANCASH','AMAZONAS','CUSCO','PUNO'];
   $('plan-dep').innerHTML = planDeps.map(d => `<option value="${d}">${d}</option>`).join('');
@@ -1519,6 +1590,7 @@ function initSelects() {
 
   $('geo-dep').innerHTML = `<option value="ALL">Todo el Perú (24)</option>` + DEP_STATS.map(d => `<option value="${d[0]}">${d[0]}</option>`).join('');
   $('geo-ruta').innerHTML = `<option value="">— Seleccionar viaje / ruta —</option>` + STATE.trips.map(t => `<option value="${t.code}">${t.code} (${t.dep})</option>`).join('');
+  populateFlyerRoutes();
 }
 
 async function loadDepartmentGeoJSON() {
@@ -1674,6 +1746,7 @@ function toggleStop(ub) {
   if (i > -1) STATE.draft.splice(i, 1);
   else STATE.draft.push({ ubigeo:ub, fecha:'2026-12-30' });
   renderPlan(true);
+  if (STATE.tab==='flyer') setTimeout(()=>{renderFlyer();buildPerifoneo();},50);
 }
 
 function optimizeDraftRoute() {
@@ -1692,6 +1765,7 @@ function optimizeDraftRoute() {
   }
   STATE.draft=ordered.map(s=>({ubigeo:s.ubigeo,fecha:s.fecha}));
   renderPlan(true);
+  if (STATE.tab==='flyer') setTimeout(()=>{renderFlyer();buildPerifoneo();},50);
   addAudit('Planificación',`Ruta optimizada por proximidad: ${STATE.draft.length} paradas.`);
   toast('Recorrido optimizado por cercanía geográfica.','ok');
 }
@@ -1800,7 +1874,7 @@ const FLYER_THEMES = {
   },
   sierra:{
     bg:'linear-gradient(135deg,#1E3A8A,#1B365D,#B45309)',
-    img:'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=900&q=80',
+    img:'https://images.unsplash.com/photo-1530685932526-48ec92998eaa?auto=format&fit=crop&w=900&q=85',
     top:'#1B365D', foot:'#92400E', accent:'#FFFBEB', border:'#B45309', label:'ALTOANDINO'
   },
   whatsapp:{
@@ -1837,58 +1911,111 @@ function drawRegionalLandscape(ctx, W, H, isSierra, topCol, footCol) {
 function renderFlyer() {
   const th = FLYER_THEMES[STATE.flyerTpl] || FLYER_THEMES.selva;
   const borderCol = STATE.flyerAccent || th.border;
-  const stops = STATE.draft.map(s=>{const c=getCCPP(s.ubigeo); return c?{ccpp:c.ccpp,dist:c.dist,dep:c.dep,fecha:s.fecha}:null;}).filter(Boolean);
-  const dim = STATE.flyerDim;
+  const stops = STATE.draft.map(s=>{const c=getCCPP(s.ubigeo); return c?{ccpp:c.ccpp,dist:c.dist,dep:c.dep,prov:c.prov,fecha:s.fecha}:null;}).filter(Boolean);
   const bgImg = STATE.flyerBgUrl || th.img;
-  const topStyle = bgImg
-    ? `background-image:linear-gradient(rgba(14,31,56,${dim}),rgba(14,31,56,${Math.min(0.92,dim+0.15)})),url('${bgImg}');background-size:cover;background-position:center;`
-    : `background:${th.bg};`;
-  const titlePx = Math.round(STATE.flyerFontSize * 0.44);
+  const first=stops[0];
+  const regionName=first?first.dep:'PERÚ';
+  const provinceName=first?first.prov:'';
+  const title=(STATE.flyerOverrides.title||$('fl-title').value||'Rutas de la salud, SIS estamos para ti').toUpperCase();
+  const hora=STATE.flyerOverrides.hora||$('fl-hora').value;
+  const regionNameShown=STATE.flyerOverrides.region||regionName;
+  const provinceNameShown=STATE.flyerOverrides.province||(provinceName?'Provincia de '+provinceName:'Provincia de la región');
+  const servicesText=STATE.flyerOverrides.services||'• Afiliación al SIS.<br/>• Actualización de datos.<br/>• Consejería y orientación.<br/>• Información sobre brigadas y programas sociales.';
+  const titleSize=Math.max(22,Math.min(31,STATE.flyerFontSize*.72));
+  const photoStyle=`background-image:url('${bgImg}')`;
   $('flyer-preview').style.borderColor = borderCol;
-  $('flyer-preview').innerHTML = `
-    <div class="flyer-top" style="${topStyle}">
-      <span class="badge" style="background:#fff;color:#1B365D">SIS • ${th.label}</span>
-      <h2 style="font-size:${titlePx}px">${esc($('fl-title').value)}</h2>
-      <div style="font-size:11.5px;color:#99F6E4;font-weight:700">${stops.length?esc(stops[0].dist+' — '+stops[0].dep):'PERÚ'}</div>
+  $('flyer-preview').innerHTML=`<div class="campaign-flyer">
+    <div class="campaign-main">
+      <div class="campaign-eyebrow" contenteditable="true" data-flyer-edit="eyebrow">${esc(STATE.flyerOverrides.eyebrow||'FERIA')}</div>
+      <h2 contenteditable="true" data-flyer-edit="title" style="color:${borderCol};font-size:${titleSize}px">${esc(title)}</h2>
+      <div class="campaign-sub" contenteditable="true" data-flyer-edit="sub">${esc(STATE.flyerOverrides.sub||(th.label==='ALTOANDINO'?'En comunidades altoandinas':'En comunidades nativas amazónicas y altoandinas'))}</div>
+      ${stops.slice(0,2).map((s,stopIndex)=>{
+        const d=s.fecha?new Date(s.fecha+'T12:00:00'):null;
+        const day=d&&!isNaN(d)?d.getDate(): '--';
+        return `<div class="campaign-stop">
+          <div class="campaign-date"><span>FECHA</span><strong>${esc(day)}</strong></div>
+          <div class="campaign-stop-name" contenteditable="true" data-flyer-edit="stop" data-flyer-index="${stopIndex}">${esc(STATE.flyerOverrides.stopNames[stopIndex]||s.ccpp)}<br/><small>${esc(s.dist)}</small></div>
+        </div>`;
+      }).join('')}
+      <div class="campaign-services">
+        <h4>SERVICIOS</h4>
+        <div contenteditable="true" data-flyer-edit="services">${servicesText}</div>
+      </div>
     </div>
-    <div class="flyer-body">
-      <div class="flyer-pill" style="background:${th.accent};border-color:${borderCol};color:#065F46">⏰ ${esc($('fl-hora').value)}</div>
-      <div style="margin-bottom:8px;"><b>Lugar:</b> ${esc($('fl-lugar').value)}</div>
-      ${stops.map((s,i)=>`<div class="flyer-stop" style="border-left-color:${borderCol}"><span>${i+1}. ${esc(s.ccpp)}</span><span style="color:${borderCol}">${s.fecha}</span></div>`).join('')}
-      <p style="margin:9px 0 0;text-align:center;color:#334155;">${esc($('fl-nota').value)}</p>
+    <div class="campaign-side ${STATE.flyerTpl==='sierra'?'is-sierra':''}" style="background:${STATE.flyerTpl==='sierra'?'#1B365D':'#A3C866'}">
+      <div class="campaign-region">
+        <div class="pin">⌖</div><strong contenteditable="true" data-flyer-edit="region">${esc(regionNameShown)}</strong>
+        <span contenteditable="true" data-flyer-edit="province">${esc(provinceNameShown)}</span>
+      </div>
+      <div class="campaign-photo ${STATE.flyerTpl==='sierra'?'is-sierra':''}" style="${photoStyle};border-color:${STATE.flyerTpl==='sierra'?'#1B365D':'#A3C866'}"></div>
+      <div class="campaign-hour"><span>HORARIO</span><b contenteditable="true" data-flyer-edit="hora">${esc(hora)}</b></div>
     </div>
-    <div class="flyer-foot" style="background:${borderCol}">¡ATENCIÓN GRATUITA! • Plan Nacional 2027</div>`;
+    <div class="campaign-footer">
+      <div class="brand-box">MINISTERIO<br/>DE SALUD · PERÚ</div>
+      <div class="sis-mark"><strong>SIS</strong><small>Seguro Integral de Salud</small></div>
+      <div class="campaign-logo">JUNTOS<br/>POR EL<br/>BIENESTAR</div>
+    </div>
+  </div>`;
 }
 function drawFlyerCanvas() {
-  const cv=$('flyer-canvas'), ctx=cv.getContext('2d'), th=FLYER_THEMES[STATE.flyerTpl]||FLYER_THEMES.selva;
-  const borderCol = STATE.flyerAccent || th.border;
-  const isSierra = STATE.flyerTpl === 'sierra';
-  ctx.fillStyle='#fff'; ctx.fillRect(0,0,900,1280);
-  if (STATE.flyerBgImg) {
-    ctx.drawImage(STATE.flyerBgImg,0,0,900,320);
-    ctx.fillStyle=`rgba(14,31,56,${STATE.flyerDim})`; ctx.fillRect(0,0,900,320);
-  } else {
-    drawRegionalLandscape(ctx, 900, 320, isSierra, th.top, borderCol);
-  }
-  ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.font='bold 24px Arial'; ctx.fillText(`SEGURO INTEGRAL DE SALUD — SIS (${th.label})`,450,70);
-  ctx.font=`bold ${STATE.flyerFontSize}px Arial`;
-  // Word wrap del título
-  const words = $('fl-title').value.split(' ');
-  let line='', ty=142;
-  words.forEach(w=>{ const test=line?line+' '+w:w; if(ctx.measureText(test).width>800){ ctx.fillText(line,450,ty); line=w; ty+=STATE.flyerFontSize+6; } else line=test; });
-  if (line) ctx.fillText(line,450,ty);
-  const f=STATE.draft.length?getCCPP(STATE.draft[0].ubigeo):null;
-  ctx.fillStyle='#99F6E4'; ctx.font='bold 28px Arial'; ctx.fillText(f?`${f.dist} — ${f.dep}`:'PERÚ',450,275);
-  ctx.fillStyle=th.accent; ctx.fillRect(60,360,780,82); ctx.strokeStyle=borderCol; ctx.lineWidth=3; ctx.strokeRect(60,360,780,82);
-  ctx.fillStyle='#065F46'; ctx.font='bold 31px Arial'; ctx.fillText('HORARIO: '+$('fl-hora').value,450,412);
-  ctx.fillStyle='#334155'; ctx.textAlign='left'; ctx.font='bold 25px Arial'; ctx.fillText('Lugar: '+$('fl-lugar').value,70,498);
-  let y=562;
-  STATE.draft.slice(0,8).forEach((s,i)=>{const c=getCCPP(s.ubigeo); if(!c)return; ctx.fillStyle='#F8FAFC'; ctx.fillRect(70,y-36,760,52); ctx.fillStyle=borderCol; ctx.fillRect(70,y-36,8,52); ctx.fillStyle='#0F172A'; ctx.font='bold 25px Arial'; ctx.fillText(`${i+1}. ${c.ccpp}`,96,y); ctx.textAlign='right'; ctx.fillStyle=borderCol; ctx.fillText(s.fecha,810,y); ctx.textAlign='left'; y+=60;});
-  ctx.fillStyle='#334155'; ctx.textAlign='center'; ctx.font='22px Arial';
-  const nWords=$('fl-nota').value.split(' '); let nLine='', ny=1070;
-  nWords.forEach(w=>{ const t=nLine?nLine+' '+w:w; if(ctx.measureText(t).width>760){ ctx.fillText(nLine,450,ny); nLine=w; ny+=28; } else nLine=t; });
-  if(nLine) ctx.fillText(nLine,450,ny);
-  ctx.fillStyle=borderCol; ctx.fillRect(0,1155,900,125); ctx.fillStyle='#fff'; ctx.font='bold 32px Arial'; ctx.fillText('¡ATENCIÓN GRATUITA! • PLAN NACIONAL 2027',450,1230);
+  const cv=$('flyer-canvas'),ctx=cv.getContext('2d');
+  const th=FLYER_THEMES[STATE.flyerTpl]||FLYER_THEMES.selva;
+  const accent=STATE.flyerAccent||th.border;
+  const isSierra=STATE.flyerTpl==='sierra';
+  const stops=STATE.draft.map(s=>{const c=getCCPP(s.ubigeo);return c?{...c,fecha:s.fecha}:null;}).filter(Boolean);
+  const first=stops[0];
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,900,1280);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,522,1150);
+  ctx.fillStyle='#A3C866';ctx.font='bold 46px Arial';ctx.textAlign='left';ctx.fillText(STATE.flyerOverrides.eyebrow||'FERIA',46,92);
+  ctx.fillStyle=accent;ctx.font=`bold ${Math.max(58,STATE.flyerFontSize*1.45)}px Arial`;
+  const title=(STATE.flyerOverrides.title||$('fl-title').value||'RUTAS DE LA SALUD SIS, ESTAMOS PARA TI').toUpperCase();
+  const words=title.split(' ');let line='',ty=170;
+  words.forEach(word=>{
+    const test=line?line+' '+word:word;
+    if(ctx.measureText(test).width>430){ctx.fillText(line,46,ty);line=word;ty+=Math.max(72,STATE.flyerFontSize*1.55);}
+    else line=test;
+  });
+  if(line)ctx.fillText(line,46,ty);
+  ctx.fillStyle='#A3C866';ctx.font='bold 22px Arial';ctx.fillText(STATE.flyerOverrides.sub||(isSierra?'Comunidades altoandinas':'Comunidades nativas amazónicas y altoandinas'),46,ty+56);
+  ctx.strokeStyle='#A3C866';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(46,ty+82);ctx.lineTo(472,ty+82);ctx.stroke();
+  let stopY=Math.max(ty+145,560);
+  stops.slice(0,2).forEach((stop,stopIndex)=>{
+    const d=stop.fecha?new Date(stop.fecha+'T12:00:00'):null;
+    const day=d&&!isNaN(d)?d.getDate(): '--';
+    ctx.fillStyle='#fff';ctx.strokeStyle='#5773A8';ctx.lineWidth=8;ctx.beginPath();ctx.roundRect(46,stopY,116,116,16);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#64748B';ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillText('FECHA',104,stopY+34);
+    ctx.fillStyle='#1B365D';ctx.font='bold 58px Arial';ctx.fillText(String(day),104,stopY+94);
+    ctx.textAlign='left';ctx.fillStyle='#5773A8';ctx.font='bold 26px Arial';ctx.fillText(STATE.flyerOverrides.stopNames[stopIndex]||stop.ccpp,190,stopY+54);
+    ctx.fillStyle='#64748B';ctx.font='bold 22px Arial';ctx.fillText(stop.dist,190,stopY+88);
+    stopY+=150;
+  });
+  ctx.strokeStyle='#A3C866';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(46,930,430,180,28);ctx.stroke();
+  ctx.fillStyle='#A3C866';ctx.font='bold 28px Arial';ctx.fillText('SERVICIOS',72,982);
+  ctx.fillStyle='#64748B';ctx.font='bold 21px Arial';
+  const services=(STATE.flyerOverrides.services||'• Afiliación al SIS.\n• Actualización de datos.\n• Consejería y orientación.\n• Información sobre brigadas y programas sociales.')
+    .replace(/<br\s*\/?>/gi,'\n');
+  let serviceY=1025;
+  services.split('\n').slice(0,4).forEach(line=>{ctx.fillText(line,72,serviceY);serviceY+=35;});
+
+  ctx.fillStyle=isSierra?'#1B365D':'#A3C866';ctx.fillRect(522,0,378,1150);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='46px Arial';ctx.fillText('⌖',711,112);
+  ctx.font='bold 46px Arial';  ctx.fillText(STATE.flyerOverrides.region||(first?(first.dep||'PERÚ'):'PERÚ'),711,180);
+  ctx.font='bold 20px Arial';ctx.fillText(STATE.flyerOverrides.province||(first?`Provincia de ${first.prov||first.dist}`:'Provincia'),711,220);
+  ctx.save();ctx.beginPath();ctx.arc(711,650,178,0,Math.PI*2);ctx.clip();
+  if(STATE.flyerBgImg){ctx.drawImage(STATE.flyerBgImg,533,472,356,356);}
+  else{drawRegionalLandscape(ctx,356,356,isSierra,th.top,accent);}
+  ctx.restore();ctx.beginPath();ctx.arc(711,650,178,0,Math.PI*2);ctx.strokeStyle=isSierra?'#1B365D':'#A3C866';ctx.lineWidth=24;ctx.stroke();
+  ctx.fillStyle='#1B365D';ctx.font='bold 24px Arial';ctx.fillText('HORARIO',711,890);
+  ctx.fillStyle='#E83E94';ctx.beginPath();ctx.roundRect(550,920,322,72,36);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='bold 28px Arial';ctx.fillText(STATE.flyerOverrides.hora||$('fl-hora').value,711,966);
+
+  ctx.fillStyle='#536A86';ctx.fillRect(18,1160,280,100);
+  ctx.fillStyle='#fff';ctx.font='bold 19px Arial';ctx.textAlign='center';ctx.fillText('MINISTERIO',158,1198);ctx.fillText('DE SALUD · PERÚ',158,1230);
+  ctx.fillStyle='#fff';ctx.fillRect(298,1160,300,100);
+  ctx.fillStyle='#5D67A9';ctx.font='bold 74px Arial';ctx.fillText('SIS',448,1228);
+  ctx.fillStyle='#64748B';ctx.font='bold 16px Arial';ctx.fillText('Seguro Integral de Salud',448,1248);
+  ctx.fillStyle='#E6F5F1';ctx.fillRect(598,1160,284,100);
+  ctx.fillStyle='#0F766E';ctx.font='bold 20px Arial';ctx.fillText('JUNTOS POR EL',740,1198);ctx.fillText('BIENESTAR',740,1230);
   return cv;
 }
 function buildRouteMapDataURL(stops) {
@@ -2417,6 +2544,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toast('Diseño centrado.','ok');
       } else if (ft.dataset.flyerTool==='reset') {
         STATE.flyerFontSize=38; STATE.flyerDim=.55; STATE.flyerAccent=null; STATE.flyerBgUrl=null; STATE.flyerBgImg=null; STATE.flyerZoom=1;
+        STATE.flyerOverrides={title:null,hora:null,region:null,province:null,services:null,sub:null,eyebrow:null,stopNames:{}};
         $('fl-fsize').value=38; $('fl-fsize-val').textContent='38'; $('fl-dim').value=55; $('fl-dim-val').textContent='55';
         $('flyer-canvas-frame').style.transform='scale(1)';
         $('flyer-zoom-label').textContent='100%';
@@ -2439,6 +2567,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const rq = e.target.closest('[data-rq]'); if (rq) askRutita(rq.dataset.rq);
   });
 
+  document.addEventListener('input', e=>{
+    const edit=e.target.closest&&e.target.closest('[data-flyer-edit]');
+    if(!edit) return;
+    const key=edit.dataset.flyerEdit;
+    const text=(e.target.innerText||e.target.textContent||'').trim();
+    if(key==='title'){STATE.flyerOverrides.title=text;$('fl-title').value=text;}
+    else if(key==='hora'){STATE.flyerOverrides.hora=text;$('fl-hora').value=text;}
+    else if(key==='region') STATE.flyerOverrides.region=text;
+    else if(key==='province') STATE.flyerOverrides.province=text;
+    else if(key==='services') STATE.flyerOverrides.services=text.replace(/\n/g,'<br/>');
+    else if(key==='sub') STATE.flyerOverrides.sub=text;
+    else if(key==='eyebrow') STATE.flyerOverrides.eyebrow=text;
+    else if(key==='stop') STATE.flyerOverrides.stopNames[+edit.dataset.flyerIndex||0]=text.split('\n')[0];
+  });
   document.addEventListener('change', e => {
     if (e.target.dataset && e.target.dataset.dateIdx !== undefined) STATE.draft[+e.target.dataset.dateIdx].fecha = e.target.value;
   });
@@ -2489,10 +2631,14 @@ document.addEventListener('DOMContentLoaded', () => {
   ['fl-title','fl-hora','fl-lugar','fl-nota'].forEach(id => $(id).addEventListener('input', () => { renderFlyer(); buildPerifoneo(); }));
   $('fl-fsize').addEventListener('input', e => { STATE.flyerFontSize = +e.target.value; $('fl-fsize-val').textContent = e.target.value; renderFlyer(); });
   $('fl-dim').addEventListener('input', e => { STATE.flyerDim = (+e.target.value)/100; $('fl-dim-val').textContent = e.target.value; renderFlyer(); });
+  $('btn-load-flyer-route').addEventListener('click',()=>loadFlyerRoute($('flyer-route-select').value));
+  $('flyer-route-select').addEventListener('change',e=>{
+    if (e.target.value) loadFlyerRoute(e.target.value);
+  });
   $('btn-flyer-model').addEventListener('click', () => {
     const first=STATE.draft.length?getCCPP(STATE.draft[0].ubigeo):null;
     const isSierra=STATE.flyerTpl==='sierra';
-    $('fl-title').value=isSierra?'¡JORNADA SIS EN NUESTRA COMUNIDAD!':'¡LLEGÓ EL SIS A TU COMUNIDAD!';
+    $('fl-title').value=isSierra?'RUTAS DE LA SALUD ALTOANDINA':'RUTAS DE LA SALUD SIS, ESTAMOS PARA TI';
     $('fl-hora').value='08:00 a. m. — 04:00 p. m.';
     $('fl-lugar').value=first?`Local comunal de ${first.ccpp}`:'Local Comunal / Puesto de Salud';
     $('fl-nota').value='Atención gratuita: afiliaciones, consultas, cambio de establecimiento de salud y orientación SIS. Importante traer DNI.';
