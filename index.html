@@ -6,10 +6,10 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>SIS | Rutas Nacionales, PRIAAS v1, Flyer, GeoSIS y Rutita IA — Plan 2027</title>
 
-  <!-- Google Fonts: Inter -->
+  <!-- Tipografia principal: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Leaflet 1.9.4 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
@@ -43,12 +43,27 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 13.5px;
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 500;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       color: var(--slate-900);
       background: #DCE5F0;
       overflow-x: hidden;
     }
+    h1, h2, h3, h4, p, label, button, input, select, textarea, table {
+      font-family: inherit;
+    }
+    h1, h2, h3, h4 {
+      letter-spacing: -0.02em;
+    }
+    button, input, select, textarea {
+      font-variant-numeric: tabular-nums;
+    }
+    button { letter-spacing: -0.01em; }
     .hidden { display: none !important; }
 
     /* ========== LOGIN ========== */
@@ -88,20 +103,20 @@
       flex-shrink: 0;
     }
 
-    /* ========== SHELL PRINCIPAL CENTRADO ========== */
+    /* ========== SHELL PRINCIPAL DE PANTALLA COMPLETA ========== */
     #app-view {
-      max-width: 1400px;
       width: 100%;
       min-height: 100vh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
       background: var(--slate-100);
-      box-shadow: 0 0 36px rgba(15, 23, 42, 0.14);
-      border-left: 1px solid var(--slate-300);
-      border-right: 1px solid var(--slate-300);
+      box-shadow: none;
+      border: 0;
     }
     .topbar {
+      grid-column: 1 / -1;
       background: linear-gradient(90deg, #0E1F38 0%, #1B365D 62%, #0F766E 100%);
       color: #fff;
       padding: 10px 18px;
@@ -111,6 +126,52 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    #app-sidebar {
+      grid-column: 1;
+      grid-row: 2;
+      background: linear-gradient(180deg, #0E1F38 0%, #142A4A 100%);
+      color: #fff;
+      padding: 14px 10px;
+      min-height: calc(100vh - 58px);
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-brand {
+      display:flex; align-items:center; gap:8px;
+      padding: 4px 8px 13px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.11);
+    }
+    .sidebar-nav { display:flex; flex-direction:column; gap:5px; }
+    .side-item {
+      width:100%; border:1px solid transparent; border-radius:10px;
+      background:transparent; color:#CBD5E1;
+      display:flex; align-items:center; gap:9px;
+      padding:9px 10px; cursor:pointer;
+      font-family:inherit; font-size:12px; font-weight:700;
+      text-align:left; transition:all .16s ease;
+    }
+    .side-item:hover { background:rgba(255,255,255,0.08); color:#fff; transform:translateX(2px); }
+    .side-item.active {
+      background:linear-gradient(90deg, #0F766E 0%, #115E59 100%);
+      border-color:#99F6E4; color:#fff;
+      box-shadow:0 8px 18px rgba(15,118,110,.32), inset 4px 0 #5EEAD4;
+      transform:translateX(2px);
+    }
+    .side-item.active span:last-child { color:#fff; font-weight:800; }
+    .side-icon {
+      width:30px;height:30px;border-radius:8px;
+      background:rgba(255,255,255,0.1);
+      display:inline-flex;align-items:center;justify-content:center;
+      font-size:15px;flex-shrink:0;
+    }
+    .side-item.active .side-icon { background:#fff; color:#0F766E; box-shadow:0 4px 10px rgba(15,23,42,.18); }
+    .side-meta { margin-top:auto; padding:12px 8px 4px; }
+    .side-status {
+      border:1px solid rgba(153,246,228,.18); border-radius:9px;
+      padding:8px; font-size:10.5px; line-height:1.45; color:#99F6E4;
+      background:rgba(15,118,110,.12);
+    }
+    .app-stage { grid-column:2; grid-row:2; min-width:0; }
 
     /* ========== STEPPER INTERACTIVO (PASOS CLAROS) ========== */
     .stepper-bar {
@@ -215,7 +276,8 @@
       padding: 8px 10px;
       border: 1px solid var(--slate-300);
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
+      line-height: 1.35;
       font-family: inherit;
       background: #fff;
       color: var(--slate-900);
@@ -240,6 +302,7 @@
       border: none; border-radius: 8px; padding: 8px 13px;
       font-size: 12px; font-weight: 700; font-family: inherit;
       cursor: pointer; text-decoration: none; transition: 0.15s;
+      letter-spacing: -0.01em;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-sm { padding: 6px 10px; font-size: 11.5px; }
@@ -268,10 +331,28 @@
     .b-green { background: #D1FAE5; color: #065F46; }
     .b-sky { background: #E0F2FE; color: #0369A1; }
 
+    .validator-progress {
+      height:8px; border-radius:999px; background:#E2E8F0; overflow:hidden; margin:8px 0;
+    }
+    .validator-progress > div {
+      height:100%; width:0; border-radius:999px;
+      background:linear-gradient(90deg,#0284C7,#0F766E,#14B8A6);
+      transition:width .35s ease;
+    }
+    .validator-drop {
+      transition:.16s ease;
+    }
+    .validator-drop.dragover {
+      background:#F0FDFA; border-color:#14B8A6; box-shadow:0 0 0 3px rgba(20,184,166,.12);
+    }
+    .val-error-row { background:#FFF7F7 !important; }
+    .val-error-row td { box-shadow:inset 0 1px #FEE2E2; }
+    .val-fixed-row { background:#F0FDF4 !important; }
+
     /* ========== LAYOUTS ========== */
-    .grid-plan { display: grid; grid-template-columns: 1.48fr 1fr; gap: 12px; align-items: start; }
-    .grid-flyer { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: start; }
-    .grid-geo { display: grid; grid-template-columns: 1.5fr 0.85fr; gap: 12px; align-items: start; }
+    .grid-plan { display: grid; grid-template-columns: minmax(560px, 1.55fr) minmax(360px, .95fr); gap: 14px; align-items: start; }
+    .grid-flyer { display: grid; grid-template-columns: minmax(430px, 1fr) minmax(480px, 1fr); gap: 14px; align-items: start; }
+    .grid-geo { display: grid; grid-template-columns: minmax(560px, 1.55fr) minmax(350px, .85fr); gap: 14px; align-items: start; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .kpi-box {
@@ -348,13 +429,13 @@
 
     /* ========== TABLAS ========== */
     .tbl-wrap { overflow-x: auto; max-height: 290px; border: 1px solid var(--slate-200); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
-    th, td { padding: 7px 9px; border-bottom: 1px solid var(--slate-100); text-align: left; }
-    th { background: var(--slate-100); color: var(--slate-700); font-weight: 700; position: sticky; top: 0; z-index: 1; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.2px; line-height: 1.42; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--slate-100); text-align: left; vertical-align: middle; }
+    th { background: var(--slate-100); color: var(--slate-700); font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em; position: sticky; top: 0; z-index: 1; }
     tr:hover td { background: #F8FAFC; }
 
     /* ========== FLYER ========== */
-    .tpl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     .tpl-card {
       border: 1.5px solid var(--slate-300); border-radius: 9px; padding: 7px;
       text-align: center; cursor: pointer; font-size: 11.5px; font-weight: 700;
@@ -366,12 +447,66 @@
       max-width: 400px; width: 100%; margin: 0 auto;
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18); background: #fff;
     }
-    .flyer-top { color: #fff; padding: 18px 14px 14px; text-align: center; background-size: cover; background-position: center; }
-    .flyer-top h2 { margin: 6px 0 3px; font-size: 17px; line-height: 1.2; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
-    .flyer-body { padding: 13px 14px; font-size: 12px; }
-    .flyer-pill { border-radius: 8px; padding: 7px 10px; text-align: center; font-weight: 800; margin-bottom: 9px; border: 1.5px solid var(--teal); }
-    .flyer-stop { display: flex; justify-content: space-between; padding: 5px 9px; border-left: 3.5px solid var(--teal); background: #F8FAFC; border-radius: 5px; margin-bottom: 4px; font-weight: 700; font-size: 11.5px; }
-    .flyer-foot { color: #fff; padding: 10px; text-align: center; font-size: 12px; font-weight: 800; }
+    .flyer-top {
+      min-height: 190px; color:#fff; padding:22px 18px 18px; text-align:center;
+      background-size:cover; background-position:center;
+      display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+      position:relative; isolation:isolate;
+    }
+    .flyer-top::after {
+      content:""; position:absolute; left:0; right:0; bottom:-1px; height:22px;
+      background:#fff; clip-path:polygon(0 72%,18% 54%,38% 68%,58% 38%,78% 58%,100% 28%,100% 100%,0 100%);
+      z-index:-1;
+    }
+    .flyer-top h2 { margin:8px 0 5px; max-width:350px; font-size:17px; line-height:1.08; text-shadow:0 3px 10px rgba(0,0,0,.38); }
+    .flyer-body { padding:18px 18px 14px; font-size:12.5px; background:linear-gradient(180deg,#fff 0%,#F8FAFC 100%); }
+    .flyer-pill { border-radius:999px; padding:9px 12px; text-align:center; font-weight:800; margin-bottom:10px; border:1.5px solid var(--teal); box-shadow:0 5px 14px rgba(15,118,110,.08); }
+    .flyer-stop { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-left:4px solid var(--teal); background:#fff; border-radius:8px; margin-bottom:6px; font-weight:700; font-size:11.5px; box-shadow:0 3px 10px rgba(15,23,42,.05); }
+    .flyer-foot { color:#fff; padding:12px; text-align:center; font-size:12.5px; font-weight:800; letter-spacing:.01em; }
+
+    .flyer-studio {
+      width:100%; display:grid; grid-template-columns:72px minmax(320px,1fr);
+      min-height:590px; overflow:hidden;
+      border:1px solid var(--slate-200); border-radius:14px; background:#E8EEF6;
+      box-shadow:0 16px 34px rgba(15,23,42,.12);
+    }
+    .flyer-tools {
+      background:#0E1F38; padding:10px 7px; display:flex; flex-direction:column; align-items:center; gap:7px;
+      border-right:1px solid rgba(255,255,255,.08);
+    }
+    .flyer-tool {
+      width:58px; min-height:46px; border:1px solid rgba(255,255,255,.12); border-radius:9px;
+      background:rgba(255,255,255,.06); color:#E2E8F0; cursor:pointer;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+      font:700 9.5px inherit; transition:.14s;
+    }
+    .flyer-tool span { font-size:17px; }
+    .flyer-tool:hover,.flyer-tool.active { background:#0F766E; border-color:#99F6E4; color:#fff; transform:translateY(-1px); }
+    .flyer-workspace {
+      position:relative; min-width:0; padding:16px;
+      background:
+        linear-gradient(45deg,#DFE7F1 25%,transparent 25%,transparent 75%,#DFE7F1 75%,#DFE7F1),
+        linear-gradient(45deg,#DFE7F1 25%,#EEF3F8 25%,#EEF3F8 75%,#DFE7F1 75%,#DFE7F1);
+      background-size:18px 18px; background-position:0 0,9px 9px;
+      display:flex; align-items:flex-start; justify-content:center; overflow:auto;
+    }
+    .flyer-canvas-frame {
+      position:relative; width:400px; max-width:92%; transform-origin:top center;
+      transition:transform .18s ease;
+    }
+    .flyer-canvas-frame .flyer-sheet {
+      width:400px; max-width:none; border-radius:10px; border-width:1px;
+      box-shadow:0 18px 38px rgba(15,23,42,.28);
+    }
+    .flyer-canvas-frame::after {
+      content:""; position:absolute; inset:-8px; border:1px dashed rgba(27,54,93,.38);
+      pointer-events:none; border-radius:12px;
+    }
+    .flyer-zoom {
+      position:absolute; right:14px; bottom:12px; display:flex; align-items:center; gap:6px;
+      background:#fff; border:1px solid var(--slate-200); border-radius:999px; padding:4px 7px;
+      box-shadow:0 8px 18px rgba(15,23,42,.12); font-size:11px; font-weight:800; color:var(--navy);
+    }
 
     /* ========== RUTITA IA (MEJORADA) ========== */
     #rutita-fab {
@@ -381,6 +516,11 @@
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28); cursor: pointer;
       transition: transform 0.18s ease;
     }
+    #rutita-fab svg { filter:drop-shadow(0 5px 7px rgba(15,23,42,.22)); }
+    #rutita-fab .rutita-eye { transform-origin:center; animation:rutitaBlink 5.5s infinite; }
+    #rutita-fab .rutita-signal { transform-origin:center; animation:rutitaPulse 1.8s ease-out infinite; }
+    @keyframes rutitaBlink { 0%,92%,100%{transform:scaleY(1)} 94%,96%{transform:scaleY(.12)} }
+    @keyframes rutitaPulse { 0%{opacity:.9;transform:scale(.7)} 75%,100%{opacity:0;transform:scale(1.45)} }
     #rutita-fab:hover { transform: translateY(-2px) scale(1.02); }
     .rutita-alert-dot {
       position: absolute; top: -4px; right: -4px;
@@ -406,7 +546,7 @@
       flex: 1; overflow-y: auto; padding: 11px;
       background: var(--slate-50); display: flex; flex-direction: column; gap: 8px;
     }
-    .r-msg { max-width: 90%; padding: 8px 11px; border-radius: 12px; font-size: 12.2px; line-height: 1.42; }
+    .r-msg { max-width: 90%; padding: 9px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.48; letter-spacing: -0.005em; }
     .r-bot { background: #fff; border: 1px solid var(--slate-200); align-self: flex-start; border-bottom-left-radius: 3px; }
     .r-usr { background: var(--navy); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
     .r-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 7px 9px; background: #fff; border-top: 1px solid var(--slate-200); }
@@ -440,6 +580,14 @@
       .login-card, .grid-plan, .grid-flyer, .grid-geo, .grid-2 { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .weather-grid { grid-template-columns: 1fr; }
+      #app-view { grid-template-columns: 1fr; }
+      #app-sidebar { display:none; }
+      .app-stage { grid-column:1; }
+      .stepper-bar { display:flex; }
+    }
+    @media (min-width: 981px) {
+      .stepper-bar { display:none; }
+      .main-pad { padding:14px 18px 36px; }
     }
   </style>
 </head>
@@ -522,6 +670,31 @@
     </div>
   </header>
 
+  <aside id="app-sidebar">
+    <div class="sidebar-brand">
+      <span class="sis-badge-logo" style="width:32px;height:32px;font-size:11px;border-radius:8px;">SIS</span>
+      <div>
+        <div style="font-size:12.5px;font-weight:800;">Centro de operaciones</div>
+        <div id="sidebar-role" style="font-size:10px;color:#99F6E4;">Rol: Administrador</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" aria-label="Menú principal">
+      <button type="button" class="side-item active" data-tab="plan"><span class="side-icon">🗺️</span><span>Planificar ruta</span></button>
+      <button type="button" class="side-item" data-tab="flyer"><span class="side-icon">🎨</span><span>Flyer y perifoneo</span></button>
+      <button type="button" class="side-item" data-tab="val"><span class="side-icon">✓</span><span>Validar Excel</span></button>
+      <button type="button" class="side-item" data-tab="viajes"><span class="side-icon">📄</span><span>Viajes y PDF</span></button>
+      <button type="button" class="side-item geo" data-tab="geo"><span class="side-icon">🌎</span><span>GeoSIS nacional</span></button>
+      <button type="button" class="side-item" data-tab="bi"><span class="side-icon">📊</span><span>Power BI</span></button>
+      <button type="button" class="side-item" data-tab="base"><span class="side-icon">🗄️</span><span>Base y auditoría</span></button>
+    </nav>
+    <div class="side-meta">
+      <div class="side-status" id="sidebar-status">
+        <b>● Sistema operativo</b><br/>Ruta: 3 paradas
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-stage">
   <!-- Stepper claro e interactivo de todo el proceso -->
   <nav class="stepper-bar" id="main-stepper">
     <button type="button" class="step-item active" data-tab="plan"><span class="step-num">1</span> Planificar Ruta</button>
@@ -625,6 +798,7 @@
             </div>
             <div class="btn-row">
               <button type="button" class="btn btn-teal btn-sm" id="btn-to-flyer">Aprobar → Flyer y Perifoneo</button>
+              <button type="button" class="btn btn-navy btn-sm" id="btn-optimize-route">Optimizar recorrido</button>
               <button type="button" class="btn btn-navy btn-sm" id="btn-dl-priaas">Excel PRIAAS</button>
               <button type="button" class="btn btn-outline btn-sm" id="btn-dl-previaje">Acta Pre-viaje PDF</button>
               <button type="button" class="btn btn-outline btn-sm" id="btn-clear-draft">Limpiar</button>
@@ -660,13 +834,11 @@
           <div class="card">
             <div class="card-hdr">
               <h3>Editor de Flyer Editable</h3>
-              <a class="btn btn-sm btn-purple" target="_blank" rel="noopener noreferrer" href="https://www.canva.com/create/flyers/">Plantillas gratis en Canva ↗</a>
+              <span class="badge b-navy">Referencia: 900 × 1280 px</span>
             </div>
             <div class="tpl-grid">
-              <button type="button" class="tpl-card active" data-tpl="selva">Selva / Río</button>
+              <button type="button" class="tpl-card active" data-tpl="selva">Amazónico</button>
               <button type="button" class="tpl-card" data-tpl="sierra">Altoandino</button>
-              <button type="button" class="tpl-card" data-tpl="whatsapp">WhatsApp</button>
-              <button type="button" class="tpl-card" data-tpl="sis">Oficial SIS</button>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
               <div style="grid-column:span 2;"><label class="lbl">Título principal</label><input id="fl-title" class="inp" value="¡CAMPAÑA DE ATENCIÓN SIS EN TU COMUNIDAD!" /></div>
@@ -695,9 +867,7 @@
               </div>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn btn-sm btn-navy" data-ai-tone="comunitario">✨ IA: Comunitario</button>
-              <button type="button" class="btn btn-sm btn-teal" data-ai-tone="formal">✨ IA: Formal</button>
-              <button type="button" class="btn btn-sm btn-amber" data-ai-tone="whatsapp">✨ IA: WhatsApp</button>
+              <button type="button" class="btn btn-sm btn-navy" id="btn-flyer-model">Aplicar modelo profesional</button>
               <label class="btn btn-sm btn-outline" style="cursor:pointer;">
                 Subir foto/logo
                 <input type="file" id="fl-bg-input" accept="image/*" class="hidden" />
@@ -724,10 +894,29 @@
 
         <div class="card" style="display:flex;flex-direction:column;align-items:center;">
           <div class="card-hdr" style="width:100%;">
-            <h3>Vista previa del Flyer</h3>
-            <span class="badge b-green">En vivo</span>
+            <h3>Estudio de Diseño — 900 × 1280 px</h3>
+            <span class="badge b-green">Vista en vivo</span>
           </div>
-          <div id="flyer-preview" class="flyer-sheet"></div>
+          <div class="flyer-studio">
+            <div class="flyer-tools" aria-label="Herramientas del editor">
+              <button type="button" class="flyer-tool active" data-flyer-tool="texto" title="Editar textos"><span>Ｔ</span>Texto</button>
+              <button type="button" class="flyer-tool" data-flyer-tool="imagen" title="Cambiar fotografía"><span>▧</span>Imagen</button>
+              <button type="button" class="flyer-tool" data-flyer-tool="color" title="Cambiar colores"><span>◐</span>Color</button>
+              <label class="flyer-tool" title="Subir imagen propia"><span>＋</span>Subir<input type="file" id="fl-bg-input-studio" accept="image/*" class="hidden"/></label>
+              <button type="button" class="flyer-tool" data-flyer-tool="centrar" title="Centrar diseño"><span>↔</span>Centrar</button>
+              <button type="button" class="flyer-tool" data-flyer-tool="reset" title="Restablecer diseño"><span>↺</span>Reset</button>
+            </div>
+            <div class="flyer-workspace">
+              <div class="flyer-canvas-frame" id="flyer-canvas-frame">
+                <div id="flyer-preview" class="flyer-sheet"></div>
+              </div>
+              <div class="flyer-zoom">
+                <button type="button" class="btn btn-sm btn-outline" id="flyer-zoom-out" title="Alejar">−</button>
+                <span id="flyer-zoom-label">100%</span>
+                <button type="button" class="btn btn-sm btn-outline" id="flyer-zoom-in" title="Acercar">＋</button>
+              </div>
+            </div>
+          </div>
           <canvas id="flyer-canvas" width="900" height="1280" class="hidden"></canvas>
         </div>
       </div>
@@ -742,10 +931,12 @@
             <label class="lbl">Ruta programada</label>
             <select id="val-route-sel" class="sel"></select>
           </div>
-          <label class="btn btn-outline" style="width:100%;padding:18px;border-style:dashed;cursor:pointer;margin-bottom:9px;">
+          <label id="val-drop-zone" class="btn btn-outline validator-drop" style="width:100%;padding:18px;border-style:dashed;cursor:pointer;margin-bottom:9px;">
             Arrastra o selecciona el archivo .xlsx / .xls de PRIAAS
             <input type="file" id="val-file-input" accept=".xlsx,.xls" class="hidden" />
           </label>
+          <div id="val-progress" class="validator-progress"><div></div></div>
+          <div id="val-progress-text" style="min-height:18px;font-size:11px;color:var(--slate-500);margin-bottom:7px;">Esperando archivo o prueba.</div>
           <div class="btn-row">
             <button type="button" class="btn btn-red btn-sm" id="btn-sim-err">Probar CON errores</button>
             <button type="button" class="btn btn-green btn-sm" id="btn-sim-ok">Probar LIMPIO (0 errores)</button>
@@ -900,6 +1091,7 @@
     </section>
 
   </main>
+  </div>
 </div>
 
 <!-- ==================== MODAL REPORTE AA-178 ==================== -->
@@ -919,44 +1111,55 @@
 <!-- ==================== RUTITA IA (PERSONAJE MEJORADO CON CHALECO SIS) ==================== -->
 <button type="button" id="rutita-fab" title="Hablar con Rutita IA">
   <span id="rutita-alert-dot" class="rutita-alert-dot hidden">1</span>
-  <svg width="42" height="42" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <svg width="54" height="54" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rutita, asistente SIS">
     <defs>
-      <linearGradient id="bgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#CCFBF1"/></linearGradient>
-      <linearGradient id="vestR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+      <radialGradient id="bgR" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#F8FDFF"/><stop offset=".58" stop-color="#D8F3F0"/><stop offset="1" stop-color="#93C5FD"/></radialGradient>
+      <linearGradient id="hairR" x1=".15" y1=".1" x2=".85" y2=".9"><stop stop-color="#26364A"/><stop offset=".55" stop-color="#172235"/><stop offset="1" stop-color="#0B1322"/></linearGradient>
+      <radialGradient id="skinR" cx=".38" cy=".28" r=".75"><stop stop-color="#FFE1C4"/><stop offset=".72" stop-color="#F2BB91"/><stop offset="1" stop-color="#D99567"/></radialGradient>
+      <linearGradient id="vestR" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#20BDA5"/><stop offset=".48" stop-color="#0F766E"/><stop offset="1" stop-color="#084C43"/></linearGradient>
+      <linearGradient id="headR" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63D7FF"/><stop offset=".55" stop-color="#1B365D"/><stop offset="1" stop-color="#0E1F38"/></linearGradient>
     </defs>
-    <circle cx="40" cy="40" r="38" fill="url(#bgR)" stroke="#0F766E" stroke-width="3"/>
-    <!-- Coleta -->
-    <circle cx="57" cy="24" r="8" fill="#1E293B"/>
-    <!-- Cabeza y cuello -->
-    <rect x="35" y="40" width="10" height="8" rx="3" fill="#F1B991"/>
-    <circle cx="40" cy="30" r="14" fill="#F7C9A6"/>
-    <!-- Cabello + cerquillo -->
-    <path d="M25 28 C25 13, 55 13, 55 28 C51 20, 31 20, 25 28Z" fill="#1E293B"/>
-    <!-- Pin turquesa de mapa -->
-    <circle cx="50" cy="18" r="4" fill="#14B8A6" stroke="#fff" stroke-width="1"/>
-    <!-- Headset IA -->
-    <path d="M25 29 C25 15, 55 15, 55 29" fill="none" stroke="#1B365D" stroke-width="2.5"/>
-    <rect x="22" y="26" width="5" height="9" rx="2" fill="#1B365D"/>
-    <path d="M24 34 Q27 38 35 37" fill="none" stroke="#1B365D" stroke-width="1.6"/>
-    <circle cx="35" cy="37" r="1.8" fill="#22D3EE"/>
-    <!-- Ojos y sonrisa -->
-    <circle cx="35" cy="30" r="1.8" fill="#0F172A"/>
-    <circle cx="45" cy="30" r="1.8" fill="#0F172A"/>
-    <circle cx="35.6" cy="29.4" r="0.6" fill="#fff"/>
-    <circle cx="45.6" cy="29.4" r="0.6" fill="#fff"/>
-    <path d="M35.5 35 Q40 39 44.5 35" stroke="#B45309" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-    <!-- Chaleco SIS -->
-    <path d="M20 71 C21 50, 59 50, 60 71 Z" fill="url(#vestR)"/>
-    <path d="M33 47 L40 56 L47 47 Z" fill="#fff"/>
-    <!-- Franja reflectiva -->
-    <rect x="24" y="61" width="32" height="3.2" rx="1.5" fill="#99F6E4"/>
-    <!-- Parche blanco SIS -->
-    <rect x="30" y="54" width="20" height="9.5" rx="2.5" fill="#fff"/>
-    <text x="40" y="61" font-size="7.2" font-weight="900" fill="#1B365D" text-anchor="middle" font-family="Arial">SIS</text>
-    <!-- Escarapela -->
-    <circle cx="29" cy="54" r="3" fill="#DC2626"/>
-    <circle cx="29" cy="54" r="1.6" fill="#fff"/>
-    <circle cx="29" cy="54" r="0.8" fill="#DC2626"/>
+    <circle cx="40" cy="40" r="37" fill="url(#bgR)" stroke="#fff" stroke-width="3"/>
+    <circle class="rutita-signal" cx="65" cy="15" r="7" fill="none" stroke="#22D3EE" stroke-width="2"/>
+    <!-- sombra corporal -->
+    <ellipse cx="40" cy="72" rx="22" ry="5" fill="#0F172A" opacity=".16"/>
+    <!-- cuerpo y chaleco -->
+    <path d="M15 73C17 55 24 47 40 47C56 47 63 55 65 73Z" fill="url(#vestR)" stroke="#083A34" stroke-width="1"/>
+    <path d="M31 48L40 58L49 48" fill="#F8FAFC"/>
+    <path d="M20 64L60 64" stroke="#D9FFFA" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M21 68L59 68" stroke="#FACC15" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+    <!-- placa SIS -->
+    <rect x="29" y="54" width="22" height="10" rx="3" fill="#F8FAFC" stroke="#0F766E" stroke-width=".8"/>
+    <text x="40" y="61.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#1B365D">SIS</text>
+    <!-- orejas -->
+    <ellipse cx="23" cy="34" rx="5" ry="7" fill="#F2BB91"/>
+    <ellipse cx="57" cy="34" rx="5" ry="7" fill="#F2BB91"/>
+    <!-- cabeza y cuello -->
+    <ellipse cx="40" cy="34" rx="18" ry="21" fill="url(#skinR)" stroke="#C98760" stroke-width=".7"/>
+    <rect x="34" y="48" width="12" height="8" rx="4" fill="#F2BB91"/>
+    <!-- cabello volumétrico -->
+    <path d="M22 32C21 16 31 8 42 10C53 11 60 20 58 33C54 25 48 20 42 19C34 18 29 23 22 32Z" fill="url(#hairR)"/>
+    <path d="M24 26C29 18 35 16 42 17C37 20 33 24 31 29C28 29 26 28 24 26Z" fill="#354963" opacity=".75"/>
+    <circle cx="57" cy="20" r="7" fill="#26364A"/>
+    <path d="M53 16C58 12 63 15 64 20C61 19 58 20 53 16Z" fill="#172235"/>
+    <!-- headband / headset -->
+    <path d="M22 32C22 17 31 10 40 10C51 10 58 18 58 31" fill="none" stroke="url(#headR)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="18" y="29" width="8" height="13" rx="4" fill="url(#headR)" stroke="#D8F3FF" stroke-width=".8"/>
+    <rect x="54" y="29" width="8" height="13" rx="4" fill="url(#headR)" stroke="#D8F3FF" stroke-width=".8"/>
+    <path d="M24 39C27 43 32 44 36 44" fill="none" stroke="#1B365D" stroke-width="2"/>
+    <circle cx="37" cy="44" r="2.5" fill="#22D3EE" stroke="#E0F2FE" stroke-width="1"/>
+    <!-- ojos expresivos -->
+    <ellipse class="rutita-eye" cx="34" cy="32" rx="2.8" ry="3.4" fill="#172235"/>
+    <ellipse class="rutita-eye" cx="46" cy="32" rx="2.8" ry="3.4" fill="#172235"/>
+    <circle cx="34.8" cy="31" r=".9" fill="#fff"/><circle cx="46.8" cy="31" r=".9" fill="#fff"/>
+    <path d="M29 27C31 25 34 25 36 26M44 26C47 25 49 25 51 27" fill="none" stroke="#26364A" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- nariz y sonrisa -->
+    <path d="M40 34C39 36 39 37 41 38" fill="none" stroke="#C98760" stroke-width="1"/>
+    <path d="M33 40C37 44 43 44 47 40" fill="#fff" stroke="#A85F48" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M35 40C38 42 42 42 45 40" fill="none" stroke="#E56E73" stroke-width="1.1"/>
+    <!-- pin de mapa -->
+    <path d="M58 8C54 8 52 11 52 14C52 18 58 23 58 23C58 23 64 18 64 14C64 11 62 8 58 8Z" fill="#14B8A6" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="58" cy="14" r="2.2" fill="#fff"/>
   </svg>
   <div style="text-align:left;">
     <div style="font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.1;">Rutita IA</div>
@@ -967,15 +1170,29 @@
 <div id="rutita-panel" class="hidden">
   <div class="rutita-hdr">
     <div style="display:flex;align-items:center;gap:8px;">
-      <svg width="32" height="32" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="40" cy="40" r="38" fill="#E0F2FE" stroke="#fff" stroke-width="3"/>
-        <circle cx="40" cy="30" r="14" fill="#F7C9A6"/>
-        <path d="M25 28 C25 13, 55 13, 55 28 C51 20, 31 20, 25 28Z" fill="#1E293B"/>
-        <circle cx="35" cy="30" r="1.8" fill="#0F172A"/><circle cx="45" cy="30" r="1.8" fill="#0F172A"/>
-        <path d="M35.5 35 Q40 39 44.5 35" stroke="#B45309" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-        <path d="M20 71 C21 50, 59 50, 60 71 Z" fill="#0F766E"/>
-        <rect x="30" y="54" width="20" height="9.5" rx="2.5" fill="#fff"/>
-        <text x="40" y="61" font-size="7.2" font-weight="900" fill="#1B365D" text-anchor="middle" font-family="Arial">SIS</text>
+      <svg width="40" height="40" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="Rutita">
+        <defs>
+          <radialGradient id="panelBgR" cx=".35" cy=".25" r=".8"><stop stop-color="#F8FDFF"/><stop offset=".65" stop-color="#D8F3F0"/><stop offset="1" stop-color="#93C5FD"/></radialGradient>
+          <linearGradient id="panelVestR" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20BDA5"/><stop offset=".55" stop-color="#0F766E"/><stop offset="1" stop-color="#084C43"/></linearGradient>
+          <radialGradient id="panelSkinR" cx=".38" cy=".28" r=".75"><stop stop-color="#FFE1C4"/><stop offset=".75" stop-color="#F2BB91"/><stop offset="1" stop-color="#D99567"/></radialGradient>
+        </defs>
+        <circle cx="40" cy="40" r="37" fill="url(#panelBgR)" stroke="#fff" stroke-width="3"/>
+        <ellipse cx="40" cy="72" rx="22" ry="4" fill="#0F172A" opacity=".14"/>
+        <path d="M15 73C17 55 24 47 40 47C56 47 63 55 65 73Z" fill="url(#panelVestR)"/>
+        <path d="M31 48L40 58L49 48" fill="#fff"/>
+        <path d="M20 64L60 64" stroke="#D9FFFA" stroke-width="4" stroke-linecap="round"/>
+        <rect x="29" y="54" width="22" height="10" rx="3" fill="#fff"/>
+        <text x="40" y="61.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#1B365D">SIS</text>
+        <ellipse cx="23" cy="34" rx="5" ry="7" fill="#F2BB91"/><ellipse cx="57" cy="34" rx="5" ry="7" fill="#F2BB91"/>
+        <ellipse cx="40" cy="34" rx="18" ry="21" fill="url(#panelSkinR)"/>
+        <rect x="34" y="48" width="12" height="8" rx="4" fill="#F2BB91"/>
+        <path d="M22 32C21 16 31 8 42 10C53 11 60 20 58 33C54 25 48 20 42 19C34 18 29 23 22 32Z" fill="#172235"/>
+        <path d="M22 32C22 17 31 10 40 10C51 10 58 18 58 31" fill="none" stroke="#1B365D" stroke-width="4" stroke-linecap="round"/>
+        <rect x="18" y="29" width="8" height="13" rx="4" fill="#1B365D"/><rect x="54" y="29" width="8" height="13" rx="4" fill="#1B365D"/>
+        <ellipse cx="34" cy="32" rx="2.8" ry="3.4" fill="#172235"/><ellipse cx="46" cy="32" rx="2.8" ry="3.4" fill="#172235"/>
+        <circle cx="34.8" cy="31" r=".9" fill="#fff"/><circle cx="46.8" cy="31" r=".9" fill="#fff"/>
+        <path d="M33 40C37 44 43 44 47 40" fill="#fff" stroke="#A85F48" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M58 8C54 8 52 11 52 14C52 18 58 23 58 23C58 23 64 18 64 14C64 11 62 8 58 8Z" fill="#14B8A6" stroke="#fff" stroke-width="1.2"/>
       </svg>
       <div>
         <div style="font-size:13.5px;font-weight:800;line-height:1.1;">Rutita — Asistente IA</div>
@@ -1143,6 +1360,8 @@ const STATE = {
   planDep:'LORETO', planStyle:'ESRI_SAT',
   geoDep:'ALL', geoRuta:'', geoStyle:'ESRI_SAT',
   flyerTpl:'selva', flyerBgUrl:null, flyerBgImg:null, flyerFontSize:38, flyerDim:0.55, flyerAccent:null,
+  flyerZoom:1,
+  rutitaHistory:[],
   draft:[{ubigeo:'1602010062',fecha:'2026-12-30'},{ubigeo:'1602010085',fecha:'2026-12-31'},{ubigeo:'1602010110',fecha:'2027-01-01'}],
   trips:[
     { code:'AA-178', dep:'ANCASH', dist:'SHILLA', start:'2026-11-10', end:'2026-11-14', comA:'DANILO DOMINGUEZ ESPINOZA', comB:'RICHARD CACHA ROJAS', status:'VALIDADA', atenciones:2116, benef:979, stops:AA178_ROWS.map(r=>({ubigeo:r[2],fecha:r[0]})), rows:AA178_ROWS },
@@ -1152,6 +1371,7 @@ const STATE = {
   audit:[{ t:'09:00', r:'Sistema', m:'Base', a:'Catálogo nacional cargado: 24 departamentos, 91,323 CC.PP.' }],
   pMap:null, pTiles:null, pLayers:null,
   gMap:null, gTiles:null, gLayers:null,
+  depGeojson:null,
   activeReportTrip:null
 };
 
@@ -1196,6 +1416,7 @@ function updateAlertDot() {
   const dot = $('rutita-alert-dot');
   dot.textContent = n;
   dot.classList.toggle('hidden', n === 0);
+  updateSidebarStatus();
 }
 
 // ==================== LEAFLET TILES HELPER (SIN OSM) ====================
@@ -1250,6 +1471,7 @@ function buildOfflineSVG(W, H, pts, rLine, activeDep) {
 function doLogin(role) {
   STATE.role = role || 'ADMIN';
   $('role-select').value = STATE.role;
+  updateSidebarStatus();
   $('login-view').classList.add('hidden');
   $('app-view').classList.remove('hidden');
   initSelects();
@@ -1257,9 +1479,23 @@ function doLogin(role) {
   switchTab('plan');
   toast(`Bienvenido (${STATE.role}) — Sistema listo.`, 'ok');
 }
+function updateSidebarStatus() {
+  const roleNames = {ADMIN:'Administrador',PROGRAMADOR:'Programador',VALIDADOR:'Validador PRIAAS',GESTOR:'Gestor / Power BI'};
+  if ($('sidebar-role')) $('sidebar-role').textContent = `Rol: ${roleNames[STATE.role] || STATE.role}`;
+  if ($('sidebar-status')) {
+    const alertText = STATE.valErrCount > 0 ? `${STATE.valErrCount} errores detectados` : 'Sin errores críticos';
+    $('sidebar-status').innerHTML = `<b>● Sistema operativo</b><br/>Ruta: ${STATE.draft.length} paradas<br/>${alertText}`;
+  }
+}
 function switchTab(tab) {
   STATE.tab = tab;
   document.querySelectorAll('.step-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.side-item').forEach(b => {
+    const active=b.dataset.tab===tab;
+    b.classList.toggle('active',active);
+    if (active) b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-'+tab));
   const info = STEP_INFO[tab];
   if (info) {
@@ -1273,6 +1509,7 @@ function switchTab(tab) {
   if (tab === 'geo') { renderGeoSIS(); setTimeout(() => STATE.gMap && STATE.gMap.invalidateSize(), 160); }
   if (tab === 'base') { renderReview(); renderAudit(); }
   updateAlertDot();
+  updateSidebarStatus();
 }
 
 function initSelects() {
@@ -1282,6 +1519,55 @@ function initSelects() {
 
   $('geo-dep').innerHTML = `<option value="ALL">Todo el Perú (24)</option>` + DEP_STATS.map(d => `<option value="${d[0]}">${d[0]}</option>`).join('');
   $('geo-ruta').innerHTML = `<option value="">— Seleccionar viaje / ruta —</option>` + STATE.trips.map(t => `<option value="${t.code}">${t.code} (${t.dep})</option>`).join('');
+}
+
+async function loadDepartmentGeoJSON() {
+  if (STATE.depGeojson) return STATE.depGeojson;
+  try {
+    const response=await fetch('./peru_departamentos.geojson');
+    if (!response.ok) throw new Error('GeoJSON local no disponible');
+    STATE.depGeojson=await response.json();
+    return STATE.depGeojson;
+  } catch(e) {
+    return null;
+  }
+}
+function normalizeDepartmentName(name) {
+  if (!name) return '';
+  let normalized=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+  normalized=normalized.replace(/MUNICIPALIDAD METROPOLITANA DE /,'');
+  if (normalized==='EL CALLAO') normalized='CALLAO';
+  return normalized;
+}
+function addRealDepartmentPolygons(layer, activeDep, geoOptions) {
+  if (!STATE.depGeojson || !L) return false;
+  let added=false;
+  L.geoJSON(STATE.depGeojson,{
+    filter(feature){
+      const name=normalizeDepartmentName(feature.properties&&feature.properties.shapeName);
+      return name && name!== 'EL CALLAO';
+    },
+    style(feature){
+      const name=normalizeDepartmentName(feature.properties&&feature.properties.shapeName);
+      const active=name===normalizeDepartmentName(activeDep);
+      return {
+        color:active?(geoOptions.activeColor||'#2DD4BF'):(geoOptions.borderColor||'#94A3B8'),
+        weight:active?(geoOptions.activeWeight||2.5):(geoOptions.weight||1),
+        fillColor:active?(geoOptions.activeFill||'#0F766E'):(geoOptions.fill||'#1E293B'),
+        fillOpacity:active?(geoOptions.activeOpacity||0.18):(geoOptions.opacity||0.06),
+        interactive:true
+      };
+    },
+    onEachFeature(feature,poly){
+      const name=normalizeDepartmentName(feature.properties&&feature.properties.shapeName);
+      if (!name) return;
+      poly.bindTooltip(name,{sticky:false});
+      if (geoOptions.onClick) poly.on('click',()=>geoOptions.onClick(name));
+      poly.addTo(layer);
+      added=true;
+    }
+  });
+  return added;
 }
 
 // ==================== PASO 1: PLANIFICADOR ====================
@@ -1315,11 +1601,22 @@ function renderPlan(skipFit) {
     STATE.pTiles.bringToBack();
 
     Object.values(STATE.pLayers).forEach(g => g.clearLayers());
-    if ($('ly-dep').checked) {
-      Object.keys(DEP_HULLS).forEach(k => {
-        const act = k === dep;
-        L.polygon(DEP_HULLS[k].map(p=>[p[1],p[0]]), { color: act?'#2DD4BF':'#94A3B8', weight: act?2.5:1, fillColor: act?'#0F766E':'#1E293B', fillOpacity: act?0.18:0.06 }).bindTooltip(k).addTo(STATE.pLayers.dep);
+    if (!STATE.depGeojson) {
+      loadDepartmentGeoJSON().then(data=>{
+        if (data && STATE.tab==='plan') renderPlan(true);
       });
+    }
+    if ($('ly-dep').checked) {
+      const realAdded=addRealDepartmentPolygons(STATE.pLayers.dep,dep,{
+        activeColor:'#2DD4BF',borderColor:'#94A3B8',activeWeight:2.5,weight:1,
+        activeFill:'#0F766E',fill:'#1E293B',activeOpacity:.18,opacity:.06
+      });
+      if (!realAdded) {
+        Object.keys(DEP_HULLS).forEach(k=>{
+          const act=k===dep;
+          L.polygon(DEP_HULLS[k].map(p=>[p[1],p[0]]),{color:act?'#2DD4BF':'#94A3B8',weight:act?2.5:1,fillColor:act?'#0F766E':'#1E293B',fillOpacity:act?0.18:.06}).bindTooltip(k).addTo(STATE.pLayers.dep);
+        });
+      }
     }
     if ($('ly-prov').checked) {
       const ds = DEP_STATS.find(x=>x[0]===dep);
@@ -1379,13 +1676,36 @@ function toggleStop(ub) {
   renderPlan(true);
 }
 
+function optimizeDraftRoute() {
+  if (STATE.draft.length < 2) return toast('Agrega al menos dos paradas para optimizar.','warn');
+  const remaining=STATE.draft.map(s=>({...s,c:getCCPP(s.ubigeo)})).filter(x=>x.c);
+  if (!remaining.length) return;
+  const ordered=[remaining.shift()];
+  while (remaining.length) {
+    const current=getCCPP(ordered[ordered.length-1].ubigeo);
+    let bestIndex=0, bestDistance=Infinity;
+    remaining.forEach((item,index)=>{
+      const d=haversine(current.lat,current.lon,item.c.lat,item.c.lon);
+      if (d<bestDistance) {bestDistance=d;bestIndex=index;}
+    });
+    ordered.push(remaining.splice(bestIndex,1)[0]);
+  }
+  STATE.draft=ordered.map(s=>({ubigeo:s.ubigeo,fecha:s.fecha}));
+  renderPlan(true);
+  addAudit('Planificación',`Ruta optimizada por proximidad: ${STATE.draft.length} paradas.`);
+  toast('Recorrido optimizado por cercanía geográfica.','ok');
+}
+
 function renderDraft() {
   $('draft-count').textContent = `${STATE.draft.length} paradas`;
   const stops = STATE.draft.map(s=>({...s, c:getCCPP(s.ubigeo)})).filter(x=>x.c);
   let pob=0, km=0;
   stops.forEach((s,i)=>{ pob+=s.c.pob; if(i>0) km+=haversine(stops[i-1].c.lat,stops[i-1].c.lon,s.c.lat,s.c.lon); });
   const dLima = stops.length ? Math.round(haversine(stops[0].c.lat,stops[0].c.lon,-12.0464,-77.0428)) : 0;
-  $('draft-metrics').innerHTML = `<b>Población:</b> ${pob.toLocaleString()} hab. • <b>Recorrido:</b> ${km.toFixed(1)} km • <b>A Lima:</b> ${dLima} km`;
+  const neverVisited=stops.filter(s=>!s.c.anios.includes(2026)).length;
+  const priority=neverVisited>=3?'Alta':(neverVisited?'Media':'Baja');
+  const status=STATE.draft.length>=3&&km>0?'Lista para revisar':'Por completar';
+  $('draft-metrics').innerHTML = `<b>Población:</b> ${pob.toLocaleString()} hab. • <b>Recorrido:</b> ${km.toFixed(1)} km • <b>A Lima:</b> ${dLima} km<br/><b>Prioridad:</b> ${priority} • <b>Estado:</b> ${status} • <b>Sin visita 2026:</b> ${neverVisited}`;
 
   $('draft-list').innerHTML = stops.length ? stops.map((s,i)=>`
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;">
@@ -1641,25 +1961,86 @@ function buildPerifoneo() {
 
 // ==================== PASO 3: VALIDADOR ====================
 function populateValRoutes() { $('val-route-sel').innerHTML = STATE.trips.map(t=>`<option value="${t.code}">${t.code} — ${t.dist} [${t.status}]</option>`).join(''); }
-function runVal(rows) {
+function setValidationProgress(percent,text,type='info') {
+  const bar=$('val-progress')?$('val-progress').firstElementChild:null;
+  if (bar) bar.style.width=`${Math.max(0,Math.min(100,percent))}%`;
+  if ($('val-progress-text')) {
+    $('val-progress-text').innerHTML=text;
+    $('val-progress-text').style.color=type==='error'?'var(--red)':type==='ok'?'var(--green)':'var(--slate-500)';
+  }
+}
+function validateRows(rows) {
   const seen=new Set(); let ok=0, dup=0, err=0;
-  STATE.valRows = rows.map(r=>{
+  return rows.map(r=>{
     const obs=[];
-    if (!/^\d{8}$/.test(r.doc) && !/^E-\d+$/i.test(r.doc)) obs.push('DNI/Doc inválido');
-    const k=r.doc+'|'+r.fecha; if(seen.has(k)){dup++;obs.push('Duplicado');} seen.add(k);
-    if(r.tipo==='Gestante'&&r.sexo==='M') obs.push('Gestante masculino');
-    if(r.fecha>'2027-12-31') obs.push('Fecha imposible');
+    if (!String(r.doc||'').trim()) obs.push('Documento vacío');
+    else if (!/^\d{8}$/.test(r.doc) && !/^E-\d+$/i.test(r.doc)) obs.push('DNI/Doc inválido');
+    if (!['F','M'].includes(String(r.sexo||'').toUpperCase())) obs.push('Sexo inválido');
+    const k=String(r.doc||'')+'|'+String(r.fecha||'');
+    if (String(r.doc||'').trim() && seen.has(k)) {dup++;obs.push('Duplicado');}
+    if (String(r.doc||'').trim()) seen.add(k);
+    if(r.tipo==='Gestante'&&String(r.sexo||'').toUpperCase()==='M') obs.push('Gestante masculino');
+    if(!r.fecha || r.fecha<'2020-01-01' || r.fecha>'2027-12-31') obs.push('Fecha imposible');
+    if(!String(r.ubigeo||'').trim()) obs.push('UBIGEO vacío');
     if(obs.length) err++; else ok++;
     return {...r, obs};
   });
-  STATE.valErrCount=err;
-  $('val-ok').textContent=ok; $('val-dup').textContent=dup; $('val-err').textContent=err;
-  $('val-badge').className='badge '+(err?'b-red':'b-green');
-  $('val-badge').textContent=err?`${err} errores críticos`:'LIMPIO (0 errores)';
-  $('btn-dl-clean').disabled=err>0; $('btn-integrate').disabled=err>0;
-  $('val-tbody').innerHTML = STATE.valRows.map((r,i)=>`<tr style="${r.obs.length?'background:#FEF2F2':''}"><td>${i+1}</td><td style="font-family:monospace">${esc(r.doc)}</td><td>${r.sexo}</td><td>${r.fecha}</td><td><b>${esc(r.ccpp)}</b></td><td style="font-family:monospace">${r.ubigeo}</td><td>${esc(r.tipo)}</td><td>${r.obs.length?`<b style="color:var(--red)">${esc(r.obs.join(', '))}</b>`:'<b style="color:var(--green)">✓ OK</b>'}</td></tr>`).join('');
-  renderValCharts();
-  updateAlertDot();
+}
+function rerunValidatedRows() {
+  STATE.valRows=validateRows(STATE.valRows.map(r=>({...r, obs:undefined})));
+  runVal(STATE.valRows.map(r=>({...r, obs:undefined})));
+}
+function fixValidationRecord(index,action) {
+  if (!STATE.valRows[index]) return;
+  const r=STATE.valRows[index];
+  if (action==='remove') {
+    STATE.valRows.splice(index,1);
+  } else if (action==='sex') {
+    r.sexo='F';
+  } else if (action==='date') {
+    r.fecha=new Date().toISOString().slice(0,10);
+  } else if (action==='ubigeo') {
+    const found=CCPP.find(c=>c.ccpp.toUpperCase()===String(r.ccpp||'').toUpperCase());
+    if (found) r.ubigeo=found.ubigeo;
+  }
+  if (action==='remove') {
+    STATE.valRows=validateRows(STATE.valRows);
+    runVal(STATE.valRows.map(r=>({...r,obs:undefined})));
+  } else {
+    rerunValidatedRows();
+  }
+  toast(action==='remove'?'Duplicado eliminado.':'Registro corregido.','ok');
+}
+function runVal(rows) {
+  setValidationProgress(18,'Leyendo estructura del archivo…');
+  setTimeout(()=>{
+    setValidationProgress(58,'Validando documentos, fechas, sexo y duplicados…');
+    STATE.valRows=validateRows(rows);
+    const ok=STATE.valRows.filter(r=>!r.obs.length).length;
+    const dup=STATE.valRows.filter(r=>r.obs.includes('Duplicado')).length;
+    const err=STATE.valRows.filter(r=>r.obs.length).length;
+    STATE.valErrCount=err;
+    $('val-ok').textContent=ok;
+    $('val-dup').textContent=dup;
+    $('val-err').textContent=err;
+    $('val-badge').className='badge '+(err?'b-red':'b-green');
+    $('val-badge').textContent=err?`${err} registros con observación`:'LIMPIO (0 errores)';
+    $('btn-dl-clean').disabled=err>0;
+    $('btn-integrate').disabled=err>0;
+    $('val-tbody').innerHTML=STATE.valRows.map((r,i)=>{
+      const hasError=r.obs.length;
+      const actions=[];
+      if(r.obs.includes('Duplicado')) actions.push(`<button type="button" class="btn btn-sm btn-outline" data-val-remove="${i}">Eliminar duplicado</button>`);
+      if(r.obs.includes('Gestante masculino')) actions.push(`<button type="button" class="btn btn-sm btn-outline" data-val-fix-sex="${i}">Corregir a F</button>`);
+      if(r.obs.includes('Fecha imposible')) actions.push(`<button type="button" class="btn btn-sm btn-outline" data-val-fix-date="${i}">Usar fecha actual</button>`);
+      if(r.obs.includes('Sexo inválido')) actions.push(`<button type="button" class="btn btn-sm btn-outline" data-val-fix-sex="${i}">Asignar sexo</button>`);
+      if(r.obs.includes('UBIGEO vacío')) actions.push(`<button type="button" class="btn btn-sm btn-outline" data-val-fix-ubigeo="${i}">Usar UBIGEO sugerido</button>`);
+      return `<tr class="${hasError?'val-error-row':'val-fixed-row'}"><td>${i+1}</td><td style="font-family:monospace">${esc(r.doc)}</td><td>${esc(r.sexo||'—')}</td><td>${esc(r.fecha||'—')}</td><td><b>${esc(r.ccpp)}</b></td><td style="font-family:monospace">${esc(r.ubigeo||'—')}</td><td>${esc(r.tipo)}</td><td>${hasError?`<b style="color:var(--red)">${esc(r.obs.join(', '))}</b><div class="btn-row" style="margin-top:5px">${actions.join('')}</div>`:'<b style="color:var(--green)">✓ OK</b>'}</td></tr>`;
+    }).join('');
+    renderValCharts();
+    updateAlertDot();
+    setValidationProgress(err?92:100,err?`Validación terminada: ${err} registro(s) necesitan atención.`:`Validación correcta: ${ok} registros listos.` ,err?'error':'ok');
+  },220);
 }
 
 function renderValCharts() {
@@ -1739,15 +2120,25 @@ function renderGeoSIS() {
     STATE.gTiles = makeTileLayer(STATE.geoStyle, () => { STATE.geoStyle='OFFLINE'; $('geo-style').value='OFFLINE'; renderGeoSIS(); }).addTo(STATE.gMap);
     STATE.gTiles.bringToBack();
     Object.values(STATE.gLayers).forEach(g=>g.clearLayers());
+    if (!STATE.depGeojson) {
+      loadDepartmentGeoJSON().then(data=>{
+        if (data && STATE.tab==='geo') renderGeoSIS();
+      });
+    }
 
     if ($('gly-dep').checked) {
-      Object.keys(DEP_HULLS).forEach(k=>{
-        const act = dep === k;
-        const poly = L.polygon(DEP_HULLS[k].map(p=>[p[1],p[0]]), { color:act?'#FACC15':'#99F6E4', weight:act?2.5:1, fillColor:act?'#4C1D95':'#0F766E', fillOpacity:act?0.28:0.1 });
-        poly.bindTooltip(k);
-        poly.on('click', () => { STATE.geoDep = k; $('geo-dep').value = k; renderGeoSIS(); });
-        poly.addTo(STATE.gLayers.dep);
+      const realAdded=addRealDepartmentPolygons(STATE.gLayers.dep,dep,{
+        activeColor:'#FACC15',borderColor:'#99F6E4',activeWeight:2.5,weight:1,
+        activeFill:'#4C1D95',fill:'#0F766E',activeOpacity:.28,opacity:.1,
+        onClick:name=>{STATE.geoDep=name;$('geo-dep').value=name;renderGeoSIS();}
       });
+      if (!realAdded) {
+        Object.keys(DEP_HULLS).forEach(k=>{
+          const act=dep===k;
+          const poly=L.polygon(DEP_HULLS[k].map(p=>[p[1],p[0]]),{color:act?'#FACC15':'#99F6E4',weight:act?2.5:1,fillColor:act?'#4C1D95':'#0F766E',fillOpacity:act?0.28:.1});
+          poly.bindTooltip(k);poly.on('click',()=>{STATE.geoDep=k;$('geo-dep').value=k;renderGeoSIS();});poly.addTo(STATE.gLayers.dep);
+        });
+      }
     }
     if ($('gly-pob').checked) L.polygon([[-2.1,-74.8],[-2.1,-73.2],[-3.2,-73.2],[-3.2,-74.8]], { color:'#F59E0B', fillColor:'#F59E0B', fillOpacity:0.22 }).addTo(STATE.gLayers.pob);
     if ($('gly-fen').checked) L.circle([-5.2,-80.2], { radius:95000, color:'#EF4444', fillColor:'#EF4444', fillOpacity:0.14 }).bindTooltip('Zona FEN Norte').addTo(STATE.gLayers.fen);
@@ -1812,21 +2203,181 @@ function getGreeting() {
   if (l==='SHP') return '¡Jawequi! Soy <b>Rutita</b>. ';
   return '¡Hola! Soy <b>Rutita</b>, tu asistente SIS. ';
 }
-function askRutita(q) {
+async function getWeatherAnswer(dep) {
+  const ds=DEP_STATS.find(d=>d[0]===dep);
+  if (!ds) return null;
+  const lat=ds[5], lon=ds[6];
+  try {
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=America%2FLima&forecast_days=3`;
+    const r=await fetch(url);
+    if (!r.ok) throw new Error('weather unavailable');
+    const data=await r.json();
+    const rows=(data.daily.time||[]).map((date,i)=>{
+      const max=data.daily.temperature_2m_max[i], min=data.daily.temperature_2m_min[i];
+      const rain=data.daily.precipitation_probability_max[i];
+      const code=data.daily.weather_code[i];
+      const icon=code>=95?'⛈️':code>=51?'🌧️':code>=20?'🌦️':'☀️';
+      return `${icon} <b>${date}</b>: ${max}°/${min}° · lluvia ${rain}%`;
+    });
+    return `<b>Pronóstico de 3 días — ${dep}</b><br/>${rows.join('<br/>')}<br/><span style="color:var(--slate-500)">Fuente: Open-Meteo · hora Perú</span>`;
+  } catch(e) {
+    return `<b>${dep}</b><br/>No pude consultar el pronóstico en este momento. Revisa <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener noreferrer">SENAMHI</a> antes de salir.`;
+  }
+}
+async function getGeneralAnswer(question) {
+  const cleaned=question
+    .replace(/\b(rutita|por favor|dime|explícame|explicame|qué|que|cómo|como|cuál|cual|por qué|porque)\b/gi,' ')
+    .replace(/[?¿!¡.,]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  if (!cleaned || cleaned.length<3) return null;
+  try {
+    const endpoint=`https://es.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleaned)}&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&exsentences=3&format=json&origin=*`;
+    const response=await fetch(endpoint);
+    if (!response.ok) throw new Error('knowledge unavailable');
+    const data=await response.json();
+    const pages=data.query&&data.query.pages?Object.values(data.query.pages):[];
+    if (!pages.length) return null;
+    const ranked=pages.sort((a,b)=>(b.index||0)-(a.index||0));
+    const page=ranked.find(p=>p.extract&&p.extract.length>40);
+    if (!page) return null;
+    const extract=page.extract.length>520?page.extract.slice(0,520).replace(/\s+\S*$/,'')+'…':page.extract;
+    return `<b>${esc(page.title)}</b><br/>${esc(extract)}<br/><a href="https://es.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g,'_'))}" target="_blank" rel="noopener noreferrer">Leer más en Wikipedia ↗</a>`;
+  } catch(e) {
+    return null;
+  }
+}
+async function askRutita(q) {
   if (!q) return;
   addRutitaMsg(esc(q), true);
-  const low = q.toLowerCase();
+  const low=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  STATE.rutitaHistory.push(low);
+  if (STATE.rutitaHistory.length>12) STATE.rutitaHistory.shift();
+
+  const timeMatch=/(que hora|hora es|hora actual|dime la hora)/.test(low);
+  const dateMatch=/(que dia|que fecha|fecha actual|hoy es)/.test(low);
+  if (timeMatch || dateMatch) {
+    const now=new Date();
+    const time=now.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
+    const date=now.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'America/Lima'});
+    addRutitaMsg(timeMatch
+      ? `En Perú son las <b>${time}</b> (hora local).<br/><span style="color:var(--slate-500)">Hoy es ${esc(date)}.</span>`
+      : `Hoy es <b>${esc(date)}</b>.`);
+    return;
+  }
+
+  const greeting=/(hola|buenos dias|buenas tardes|buenas noches|como estas|saludos)/.test(low);
+  if (greeting) {
+    addRutitaMsg(`${getGreeting()}Estoy revisando tu operativo: <b>${STATE.draft.length} paradas</b> en <b>${STATE.planDep}</b>. Puedes pedirme el resumen de la ruta, el clima, el checklist o abrir un módulo.`);
+    return;
+  }
+
+  if (/evaluar.*flyer|mejorar.*flyer|diseno.*flyer|como.*flyer|analiza.*flyer/.test(low)) {
+    const count=STATE.draft.length;
+    addRutitaMsg(`<b>Análisis visual del flyer</b><br/>• Plantilla activa: <b>${STATE.flyerTpl==='sierra'?'Altoandino':'Amazónico'}</b><br/>• Referencia: <b>900 × 1280 px</b><br/>• Ruta incluida: <b>${count} paradas</b><br/>• Título: ${$('fl-title').value.length>48?'reducir a 48 caracteres':'longitud adecuada'}<br/>• Datos visibles: horario, lugar y fechas<br/><br/>Recomendación: usa 2–3 colores como máximo, conserva el azul institucional y deja suficiente contraste para leerlo en celulares.`);
+    return;
+  }
+
+  const navMatch=/(abrir|ir a|navegar|llevarme|ir al|mostrar|abre)/;
+  if (navMatch.test(low) && /(plan|ruta|mapa)/.test(low)) { switchTab('plan'); addRutitaMsg(`Abrí <b>Planificar Ruta</b>. Actualmente tienes <b>${STATE.draft.length} paradas</b> en <b>${STATE.planDep}</b>.`); return; }
+  if (navMatch.test(low) && /(flyer|perifon|afiche)/.test(low)) { switchTab('flyer'); addRutitaMsg('Abrí <b>Flyer y Perifoneo</b>. Para publicar, primero verifica título, horario y una fotografía con buena resolución.'); return; }
+  if (navMatch.test(low) && /(excel|validar|priaas)/.test(low)) { switchTab('val'); addRutitaMsg(`Abrí <b>Validar Excel</b>. Hay <b>${STATE.valErrCount || 0} errores registrados</b>. Puedes usar los datos de prueba o cargar un archivo PRIAAS.`); return; }
+  if (navMatch.test(low) && /(geo|mapa nacional)/.test(low)) { switchTab('geo'); addRutitaMsg('Abrí <b>GeoSIS Nacional</b>. Selecciona un departamento o una ruta para ver el trazado geográfico.'); return; }
+  if (navMatch.test(low) && /(power bi|dashboard|grafico|tablero)/.test(low)) { switchTab('bi'); addRutitaMsg('Abrí <b>Power BI</b>. Los indicadores están listos para revisar cobertura y seguimiento.'); return; }
+
   if (low.includes('aa-178')) {
-    addRutitaMsg('La ruta <b>AA-178</b> (Shilla, Carhuaz — Áncash) atendió <b>10 comunidades</b> del 10 al 14 de nov. de 2026: <b>979 beneficiarios</b> y <b>2,116 atenciones</b>.<br/><button type="button" class="btn btn-navy btn-sm" style="margin-top:6px" data-open-rep="AA-178">Abrir Reporte AA-178</button>');
-  } else if (low.includes('clima') || low.includes('fen')) {
-    addRutitaMsg(`Para <b>${STATE.planDep}</b> ya tienes las <b>tarjetas de clima y noticias</b> en el Paso 1. Revisa siempre <b>SENAMHI</b> y <b>SUTRAN</b> antes de salir.`);
-  } else if (low.includes('check')) {
-    addRutitaMsg('<b>Checklist Pre-viaje:</b><br/>☑ Excel PRIAAS descargado<br/>☑ Flyer JPG/PDF y perifoneo listos<br/>☑ Alertas SENAMHI/SUTRAN revisadas<br/>☑ Baterías y cargador de laptop PRIAAS');
-  } else if (low.includes('sigue')) {
-    const info = STEP_INFO[STATE.tab];
-    addRutitaMsg(`Ahora estás en el paso <b>${STATE.tab.toUpperCase()}</b>. El siguiente paso recomendado es ir a <b>${info?info.nextLbl:'Planificar'}</b>.`);
+    addRutitaMsg('La ruta <b>AA-178</b> fue realizada en Shilla (Carhuaz — Áncash), del 10 al 14 de noviembre de 2026. Registró <b>979 beneficiarios</b> y <b>2,116 atenciones</b> en 10 comunidades.<br/><button type="button" class="btn btn-navy btn-sm" style="margin-top:6px" data-open-rep="AA-178">Abrir reporte AA-178</button>');
+    return;
+  }
+
+  const routeCodeMatch=q.toUpperCase().match(/(?:AZ|AA)[- ]?\d+(?:[- ]?[A-Z]+)?/);
+  if (routeCodeMatch || /(esta ruta|mi ruta|ruta az|ruta aa|pronostico.*ruta|clima.*ruta)/.test(low)) {
+    const code=routeCodeMatch?routeCodeMatch[0].replace(/\s+/g,'-'):null;
+    const trip=code?STATE.trips.find(t=>t.code.includes(code)||code.includes(t.code)):null;
+    if (trip) {
+      const comm=trip.comA && trip.comB ? `${trip.comA} y ${trip.comB}` : 'comisionados asignados';
+      addRutitaMsg(`<b>Ruta ${esc(trip.code)}</b><br/><b>Departamento:</b> ${trip.dep}<br/><b>Distrito:</b> ${trip.dist}<br/><b>Periodo:</b> ${trip.start} al ${trip.end}<br/><b>Comisionados:</b> ${esc(comm)}<br/><b>Beneficiarios:</b> ${trip.benef} · <b>Atenciones:</b> ${trip.atenciones}<br/><button type="button" class="btn btn-navy btn-sm" style="margin-top:6px" data-open-rep="${trip.code}">Ver reporte</button>`);
+    } else if (/(mi ruta|esta ruta)/.test(low)) {
+      const names=STATE.draft.map(s=>{const c=getCCPP(s.ubigeo);return c?c.ccpp:s.ubigeo;});
+      addRutitaMsg(`<b>Tu ruta activa</b><br/><b>Ámbito:</b> ${STATE.planDep}<br/><b>Paradas:</b> ${STATE.draft.length}<br/><b>Recorrido:</b> ${names.join(' → ') || 'Sin paradas'}<br/>Puedo revisar su clima, checklist o optimización.`);
+    } else {
+      addRutitaMsg(`No encontré una ruta con el código indicado. Las rutas disponibles son <b>${STATE.trips.map(t=>t.code).join(', ')}</b>.`);
+    }
+    return;
+  }
+
+  if (/(clima|temperatura|lluvia|llueve|llovera|llover|fen|alerta meteor|pronostico)/.test(low)) {
+    const mentioned=DEP_STATS.find(d=>low.includes(d[0].toLowerCase()));
+    const dep=mentioned?mentioned[0]:STATE.planDep;
+    addRutitaMsg(`<span style="color:var(--slate-500)">Consultando el pronóstico oficial para ${esc(dep)}…</span>`);
+    getWeatherAnswer(dep).then(answer=>{
+      if (answer) addRutitaMsg(answer);
+      else addRutitaMsg(`No encontré datos del departamento "${esc(dep)}". Puedes cambiar la selección en Planificar Ruta.`);
+    });
+    return;
+  }
+
+  if (/como cambiar de departamento|seleccionar departamento|cambiar.*departamento/.test(low)) {
+    switchTab('plan');
+    addRutitaMsg('En <b>Planificar Ruta</b>, usa el selector “Departamento” arriba del mapa. Al cambiarlo, Rutita actualiza el ámbito, la ruta y las alertas regionales.');
+    return;
+  }
+
+  if (/(resumen|estado|diagnostico|diagnóstico).*(ruta|operativo|viaje)|mi ruta|resumen de mi ruta/.test(low)) {
+    const names=STATE.draft.map(s=>{const c=getCCPP(s.ubigeo);return c?c.ccpp:s.ubigeo;});
+    addRutitaMsg(`<b>Resumen operativo</b><br/><b>Departamento:</b> ${STATE.planDep}<br/><b>Paradas:</b> ${STATE.draft.length}<br/><b>Recorrido:</b> ${names.length?names.join(' → '):'sin paradas'}<br/><b>Errores PRIAAS:</b> ${STATE.valErrCount||0}<br/><br/>${STATE.draft.length>=3?'La ruta es suficiente para preparar la programación y el flyer.':'Te falta agregar paradas para completar una ruta operativa.'}`);
+    return;
+  }
+
+  if (/check|pre-viaje|pre viaje|listo para salir/.test(low)) {
+    const checks=[
+      `${STATE.draft.length?'☑':'☐'} Ruta con ${STATE.draft.length} paradas`,
+      `${STATE.valErrCount===0?'☑':'☐'} Excel PRIAAS sin errores críticos`,
+      `${$('fl-title').value.trim()?'☑':'☐'} Flyer preparado`,
+      `☐ Alertas SENAMHI/SUTRAN revisadas`,
+      `☐ Baterías y equipos PRIAAS listos`
+    ];
+    addRutitaMsg(`<b>Checklist pre-viaje</b><br/>${checks.join('<br/>')}<br/><br/>${STATE.valErrCount>0?'Antes de salir, corrige el Excel en el módulo Validar.':'No hay errores PRIAAS registrados en esta sesión.'}`);
+    return;
+  }
+
+  if (/optimiza|orden|corta|distancia|mejor ruta/.test(low)) {
+    addRutitaMsg(STATE.draft.length>1
+      ? `<b>Optimización sugerida</b><br/>Conserva el orden geográfico de las paradas y verifica las distancias en el mapa. Evita retrocesos largos; si hay dos comunidades cercanas, agrúpalas en la misma fecha.<br/><button type="button" class="btn btn-teal btn-sm" style="margin-top:6px" data-rq="Resumen de mi ruta">Ver resumen</button>`
+      : 'Aún necesitas al menos dos paradas. Selecciónalas en el mapa y luego te ayudo a revisar el recorrido.');
+    return;
+  }
+
+  if (/sigue|siguiente paso|que sigue/.test(low)) {
+    const info=STEP_INFO[STATE.tab];
+    addRutitaMsg(`Estás en <b>${info?info.nextLbl.replace('Ir a ','').replace(' →',''):'Planificar Ruta'}</b>. El siguiente paso recomendado es: <b>${info?info.nextLbl:'Volver a Planificar'}.</b>`);
+    return;
+  }
+
+  if (/pe[- ]?3s|ruta 3s|sierra sur|longitudinal de la sierra sur/.test(low)) {
+    addRutitaMsg('<b>Ruta Nacional PE-3S — Longitudinal de la Sierra Sur</b><br/>Es una de las principales vías longitudinales del Perú. Conecta regiones de la Sierra Sur y enlaza tramos entre <b>La Libertad/Áncash, Lima, Ica, Ayacucho, Apurímac, Cusco, Arequipa y Puno</b>. Para verificar tránsito, bloqueos, obras o estado del pavimento, consulta las alertas oficiales de SUTRAN y Provías Nacional antes de viajar.<br/><a href="https://gis.sutran.gob.pe/alerta_sutran/" target="_blank" rel="noopener noreferrer">Ver alertas SUTRAN</a>');
+    return;
+  }
+
+  if (/gracias|te pasaste|excelente|muy bien/.test(low)) {
+    addRutitaMsg('Con gusto. Si lo necesitas, puedo revisar otra pregunta sobre la ruta, el clima, el flyer, PRIAAS o el siguiente paso.');
+    return;
+  }
+
+  if (/(transito|tránsito|trafico|tráfico|carretera|ruta nacional|bloqueo|derrumbe|estado de las vias|estado de las vías)/.test(low)) {
+    const depMatch=DEP_STATS.find(d=>low.includes(d[0].toLowerCase()));
+    const dep=depMatch?depMatch[0]:STATE.planDep;
+    const routeMatch=q.toUpperCase().match(/PE[- ]?\d+[A-Z]?/);
+    addRutitaMsg(`<b>Consulta de tránsito ${routeMatch?`— ${routeMatch[0].replace(' ','-')}`:`— ${esc(dep)}`}</b><br/>No puedo confirmar bloqueos o tráfico en tiempo real solo con esta información local. Debes verificar antes de salir:<br/>• <a href="https://gis.sutran.gob.pe/alerta_sutran/" target="_blank" rel="noopener noreferrer">Alertas oficiales SUTRAN</a><br/>• <a href="https://proviasnacional.gob.pe/" target="_blank" rel="noopener noreferrer">Estado de vías — Provías Nacional</a><br/>• <a href="https://www.gob.pe/sutran" target="_blank" rel="noopener noreferrer">Canal oficial SUTRAN</a><br/><br/>Para tu ruta, revisa el tramo exacto, horario y alternativas antes de zarpar.`);
+    return;
+  }
+
+  addRutitaMsg('<span style="color:var(--slate-500)">Estoy buscando una respuesta confiable…</span>');
+  const general=await getGeneralAnswer(q);
+  if (general) {
+    addRutitaMsg(general);
   } else {
-    addRutitaMsg(`${getGreeting()}Tu ruta actual tiene <b>${STATE.draft.length} paradas</b> en <b>${STATE.planDep}</b>. Puedo abrirte <b>AA-178</b>, revisar el <b>clima/FEN</b> o mostrarte tu <b>checklist</b>.`);
+    addRutitaMsg(`Puedo ayudarte mejor si me indicas el tema o contexto. Tu consulta: <b>${esc(q.slice(0,90))}</b>. Actualmente estás en <b>${STEP_INFO[STATE.tab].nextLbl.replace('Ir a ','').replace(' →','')}</b>, con <b>${STATE.draft.length} paradas</b> en <b>${STATE.planDep}</b>.`);
   }
 }
 
@@ -1838,12 +2389,40 @@ document.addEventListener('DOMContentLoaded', () => {
     else $('lg-err').classList.remove('hidden');
   });
   $('btn-logout').addEventListener('click', () => { $('app-view').classList.add('hidden'); $('login-view').classList.remove('hidden'); });
-  $('role-select').addEventListener('change', e => { STATE.role=e.target.value; toast(`Rol activo: ${STATE.role}`,'info'); });
+  $('role-select').addEventListener('change', e => { STATE.role=e.target.value; updateSidebarStatus(); addAudit('Perfil',`Cambio de rol a ${STATE.role}.`); toast(`Rol activo: ${STATE.role}`,'info'); });
 
   document.addEventListener('click', e => {
     if (e.target.dataset && e.target.dataset.rmToast) { e.target.parentElement.remove(); return; }
     const qr = e.target.closest('[data-quick-role]'); if (qr) doLogin(qr.dataset.quickRole);
     const st = e.target.closest('.step-item'); if (st) switchTab(st.dataset.tab);
+    const si = e.target.closest('.side-item'); if (si) switchTab(si.dataset.tab);
+    const vrm=e.target.closest('[data-val-remove]'); if(vrm){fixValidationRecord(+vrm.dataset.valRemove,'remove');return;}
+    const vsex=e.target.closest('[data-val-fix-sex]'); if(vsex){fixValidationRecord(+vsex.dataset.valFixSex,'sex');return;}
+    const vdate=e.target.closest('[data-val-fix-date]'); if(vdate){fixValidationRecord(+vdate.dataset.valFixDate,'date');return;}
+    const vub=e.target.closest('[data-val-fix-ubigeo]'); if(vub){fixValidationRecord(+vub.dataset.valFixUbigeo,'ubigeo');return;}
+    const ft = e.target.closest('[data-flyer-tool]'); if (ft) {
+      document.querySelectorAll('[data-flyer-tool]').forEach(b=>b.classList.toggle('active',b===ft));
+      if (ft.dataset.flyerTool==='texto') {
+        $('fl-title').focus();
+        $('fl-title').scrollIntoView({behavior:'smooth',block:'center'});
+      } else if (ft.dataset.flyerTool==='imagen') {
+        $('fl-bg-input').click();
+      } else if (ft.dataset.flyerTool==='color') {
+        const colors=['#0F766E','#1B365D','#B45309','#047857','#DC2626'];
+        STATE.flyerAccent=colors[((colors.indexOf(STATE.flyerAccent)+1)%colors.length)];
+        renderFlyer();
+        toast('Color principal cambiado.','info');
+      } else if (ft.dataset.flyerTool==='centrar') {
+        $('flyer-canvas-frame').style.transform='translateX(0)';
+        toast('Diseño centrado.','ok');
+      } else if (ft.dataset.flyerTool==='reset') {
+        STATE.flyerFontSize=38; STATE.flyerDim=.55; STATE.flyerAccent=null; STATE.flyerBgUrl=null; STATE.flyerBgImg=null; STATE.flyerZoom=1;
+        $('fl-fsize').value=38; $('fl-fsize-val').textContent='38'; $('fl-dim').value=55; $('fl-dim-val').textContent='55';
+        $('flyer-canvas-frame').style.transform='scale(1)';
+        $('flyer-zoom-label').textContent='100%';
+        renderFlyer(); toast('Diseño restablecido.','ok');
+      }
+    }
     const ub = e.target.closest('[data-toggle-ub]'); if (ub) toggleStop(ub.dataset.toggleUb);
     const tp = e.target.closest('[data-tpl]'); if (tp) { STATE.flyerTpl=tp.dataset.tpl; document.querySelectorAll('.tpl-card').forEach(c=>c.classList.toggle('active',c===tp)); renderFlyer(); }
     const ai = e.target.closest('[data-ai-tone]'); if (ai) {
@@ -1871,6 +2450,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('btn-clear-draft').addEventListener('click', () => { STATE.draft=[]; renderPlan(); });
   $('btn-to-flyer').addEventListener('click', () => { if (!STATE.draft.length) return toast('Agrega al menos 1 parada.','warn'); switchTab('flyer'); });
+  $('btn-optimize-route').addEventListener('click', optimizeDraftRoute);
   $('btn-dl-priaas').addEventListener('click', () => {
     if (!STATE.draft.length || typeof XLSX==='undefined') return toast('Agrega paradas primero.','warn');
     const s1 = STATE.draft.map((s,i)=>{const c=getCCPP(s.ubigeo); return {ORDEN:i+1,RUTA:$('rt-code').value,CCPP:c.ccpp,DISTRITO:c.dist,FECHA:s.fecha};});
@@ -1909,10 +2489,37 @@ document.addEventListener('DOMContentLoaded', () => {
   ['fl-title','fl-hora','fl-lugar','fl-nota'].forEach(id => $(id).addEventListener('input', () => { renderFlyer(); buildPerifoneo(); }));
   $('fl-fsize').addEventListener('input', e => { STATE.flyerFontSize = +e.target.value; $('fl-fsize-val').textContent = e.target.value; renderFlyer(); });
   $('fl-dim').addEventListener('input', e => { STATE.flyerDim = (+e.target.value)/100; $('fl-dim-val').textContent = e.target.value; renderFlyer(); });
+  $('btn-flyer-model').addEventListener('click', () => {
+    const first=STATE.draft.length?getCCPP(STATE.draft[0].ubigeo):null;
+    const isSierra=STATE.flyerTpl==='sierra';
+    $('fl-title').value=isSierra?'¡JORNADA SIS EN NUESTRA COMUNIDAD!':'¡LLEGÓ EL SIS A TU COMUNIDAD!';
+    $('fl-hora').value='08:00 a. m. — 04:00 p. m.';
+    $('fl-lugar').value=first?`Local comunal de ${first.ccpp}`:'Local Comunal / Puesto de Salud';
+    $('fl-nota').value='Atención gratuita: afiliaciones, consultas, cambio de establecimiento de salud y orientación SIS. Importante traer DNI.';
+    STATE.flyerFontSize=42; STATE.flyerDim=.48;
+    STATE.flyerAccent= isSierra?'#B45309':'#0F766E';
+    $('fl-fsize').value='42'; $('fl-fsize-val').textContent='42';
+    $('fl-dim').value='48'; $('fl-dim-val').textContent='48';
+    renderFlyer(); buildPerifoneo();
+    toast('Modelo profesional aplicado.','ok');
+  });
+  const setFlyerZoom = delta => {
+    STATE.flyerZoom=Math.max(.7,Math.min(1.35,+(STATE.flyerZoom+delta).toFixed(2)));
+    $('flyer-canvas-frame').style.transform=`scale(${STATE.flyerZoom})`;
+    $('flyer-zoom-label').textContent=`${Math.round(STATE.flyerZoom*100)}%`;
+  };
+  $('flyer-zoom-in').addEventListener('click',()=>setFlyerZoom(.1));
+  $('flyer-zoom-out').addEventListener('click',()=>setFlyerZoom(-.1));
   $('fl-bg-input').addEventListener('change', e => {
     const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => { STATE.flyerBgUrl = ev.target.result; const img = new Image(); img.onload = () => { STATE.flyerBgImg = img; renderFlyer(); }; img.src = ev.target.result; };
+    reader.readAsDataURL(file);
+  });
+  $('fl-bg-input-studio').addEventListener('change', e => {
+    const file=e.target.files[0]; if(!file)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{STATE.flyerBgUrl=ev.target.result; const img=new Image(); img.onload=()=>{STATE.flyerBgImg=img;renderFlyer();toast('Fotografía cargada.','ok');}; img.src=ev.target.result;};
     reader.readAsDataURL(file);
   });
   $('btn-fl-jpg').addEventListener('click', () => { const a=document.createElement('a'); a.href=drawFlyerCanvas().toDataURL('image/jpeg',0.92); a.download=`Flyer_SIS_${$('rt-code').value}.jpg`; a.click(); toast('Flyer JPG descargado.','ok'); });
@@ -1945,6 +2552,45 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Validador
+  const processValFile=file=>{
+    if(!file || typeof XLSX==='undefined') return toast('Selecciona un archivo válido.','warn');
+    setValidationProgress(10,'Preparando lectura del archivo…');
+    const reader=new FileReader();
+    reader.onload=e=>{
+      try{
+        setValidationProgress(35,'Leyendo hojas y columnas PRIAAS…');
+        const wb=XLSX.read(e.target.result,{type:'array'});
+        const sheet=wb.Sheets[wb.SheetNames[0]];
+        const raw=XLSX.utils.sheet_to_json(sheet,{defval:''});
+        const rows=raw.map(r=>{
+          const keys=Object.keys(r);
+          const get=(names)=>{const k=keys.find(k=>names.includes(k.trim().toUpperCase())); return k?r[k]:'';};
+          const fecha=get(['FECHA','FEC_ATENCION','FECHA_ATENCION']);
+          return {
+            doc:String(get(['DOCUMENTO','DOC','DNI','NRO_DOCUMENTO'])),
+            sexo:String(get(['SEXO','GENERO','GÉNERO'])).toUpperCase().slice(0,1),
+            fecha:fecha instanceof Date?fecha.toISOString().slice(0,10):String(fecha).slice(0,10),
+            ccpp:String(get(['CCPP','COMUNIDAD','CENTRO_POBLADO','COMUNIDAD_CAMINO'])),
+            ubigeo:String(get(['UBIGEO','UBIGEO_10','CODIGO_UBIGEO'])),
+            tipo:String(get(['TIPO','TIPO_ATENCION','ATENCION','ATENCION_TIPO'])||'Atención')
+          };
+        });
+        if(!rows.length) throw new Error('El archivo no contiene filas.');
+        setValidationProgress(55,'Archivo cargado. Iniciando validación…');
+        runVal(rows);
+        toast(`${rows.length} registros cargados desde ${file.name}`,'ok');
+      }catch(error){
+        setValidationProgress(100,'No se pudo leer el Excel. Verifica el formato.','error');
+        toast(error.message||'Error al leer el Excel.','err');
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  };
+  $('val-file-input').addEventListener('change',e=>processValFile(e.target.files[0]));
+  const drop=$('val-drop-zone');
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('dragover');}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('dragover');}));
+  drop.addEventListener('drop',e=>processValFile(e.dataTransfer.files[0]));
   $('btn-sim-err').addEventListener('click', () => runVal([
     { doc:'45821903', sexo:'F', fecha:'2026-12-30', ccpp:'SANTALUCIA', ubigeo:'1602010062', tipo:'Nueva afiliación' },
     { doc:'7234109', sexo:'M', fecha:'2026-12-30', ccpp:'SANTALUCIA', ubigeo:'1602010062', tipo:'Reafiliación' },
@@ -1957,7 +2603,26 @@ document.addEventListener('DOMContentLoaded', () => {
     { doc:'E-11290317', sexo:'M', fecha:'2026-12-31', ccpp:'CHAMBIRA - 1', ubigeo:'1602010085', tipo:'Orientación' },
     { doc:'47881122', sexo:'F', fecha:'2027-01-01', ccpp:'NUEVA ALIANZA', ubigeo:'1602010110', tipo:'Gestante' }
   ]));
-  $('btn-auto-fix').addEventListener('click', () => { if (!STATE.valRows.length) return; $('btn-sim-ok').click(); toast('Errores corregidos.','ok'); });
+  $('btn-auto-fix').addEventListener('click', () => {
+    if (!STATE.valRows.length) return toast('Primero carga o prueba un archivo.','warn');
+    let fixed=0;
+    const seen=new Set();
+    STATE.valRows=STATE.valRows.filter(r=>{
+      if(r.obs.includes('Duplicado')) {fixed++;return false;}
+      const k=String(r.doc||'')+'|'+String(r.fecha||'');
+      if(seen.has(k)) {fixed++;return false;}
+      seen.add(k); return true;
+    }).map(r=>{
+      const next={...r};
+      if(next.obs.includes('Gestante masculino')||next.obs.includes('Sexo inválido')) {next.sexo='F';fixed++;}
+      if(next.obs.includes('Fecha imposible')) {next.fecha=new Date().toISOString().slice(0,10);fixed++;}
+      if(next.obs.includes('UBIGEO vacío')) {const c=CCPP.find(c=>c.ccpp.toUpperCase()===String(next.ccpp||'').toUpperCase()); if(c){next.ubigeo=c.ubigeo;fixed++;}}
+      return next;
+    });
+    if (!fixed) return toast('No hay correcciones automáticas disponibles.','info');
+    runVal(STATE.valRows.map(r=>({...r,obs:undefined})));
+    toast(`${fixed} corrección(es) aplicada(s). Revisa las observaciones restantes.`,'ok');
+  });
   $('btn-dl-clean').addEventListener('click', () => { const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(STATE.valRows),'LIMPIO'); XLSX.writeFile(wb,'PRIAAS_Limpio_Validado.xlsx'); toast('Excel limpio descargado.','ok'); });
   $('btn-integrate').addEventListener('click', () => {
     STATE.draft.forEach(s=>{const c=getCCPP(s.ubigeo); if(c&&!c.anios.includes(2026)) c.anios.push(2026);});
